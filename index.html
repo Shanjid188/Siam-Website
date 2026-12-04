@@ -1,833 +1,966 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shanjid Amin Siam — Web Developer</title>
-    <meta name="description" content="Portfolio of Shanjid Amin Siam, CSE student at University of Asia Pacific and web developer.">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <meta name="theme-color" content="#f2541b">
-    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #fffaf6;
-            --card: #ffffff;
-            --card-hover: #ffffff;
-            --border: #f0e6de;
-            --text: #1a1830;
-            --muted: #5f5c75;
-            --dim: #8c89a3;
-            --accent: #f2541b;
-            --accent-2: #c2410c;
-            --grad: linear-gradient(135deg, #ff6a2b, #ffb347);
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; overflow-x: clip; }
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg); color: var(--text);
-            line-height: 1.65; overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
-        a { color: inherit; text-decoration: none; }
-        img { display: block; max-width: 100%; }
-        .mono { font-family: 'JetBrains Mono', monospace; }
+<!doctype html>
+<html class="no-js" lang="zxx">
 
-        /* ---------- Background decoration ---------- */
-        .bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-        .bg .grid {
-            position: absolute; inset: 0;
-            background-image: linear-gradient(#f2541b10 1px, transparent 1px), linear-gradient(90deg, #f2541b10 1px, transparent 1px);
-            background-size: 56px 56px;
-            mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 30%, transparent 100%);
-            -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 30%, transparent 100%);
-        }
-        .bg .orb { position: absolute; border-radius: 50%; filter: blur(110px); opacity: .22; animation: drift 18s ease-in-out infinite alternate; }
-        .orb.o1 { width: 460px; height: 460px; background: #ff6a2b; top: -160px; left: -120px; }
-        .orb.o2 { width: 380px; height: 380px; background: #ffb347; top: 30%; right: -160px; opacity: .18; animation-delay: -6s; }
-        .orb.o3 { width: 340px; height: 340px; background: #ffd166; bottom: -160px; left: 30%; opacity: .15; animation-delay: -12s; }
-        @keyframes drift { to { transform: translate(60px, 40px) scale(1.1); } }
+<head>	
+	<meta charset="utf-8">
+	<meta http-equiv="x-ua-compatible" content="ie=edge">
+	<title>Shekh Md. Shanjid Amin — Software Engineer Portfolio</title>
+	<meta name="description" content="Portfolio of Shekh Md. Shanjid Amin, Software Engineer specializing in full-stack web systems, enterprise HR platforms, e-commerce applications, and AI-powered business tools.">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
-        /* ---------- Layout ---------- */
-        .wrap { width: min(1100px, 100% - 32px); margin-inline: auto; }
-        .about p, #education .tl, #skills .skill-group { max-width: 900px; }
-        section { padding: 70px 0; scroll-margin-top: 70px; }
-        .section-title { font-size: 26px; font-weight: 700; margin-bottom: 28px; display: flex; align-items: center; gap: 12px; letter-spacing: -.5px; }
-        .section-title .mono { font-size: 14px; color: var(--accent); font-weight: 500; }
-        .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-
-        /* ---------- Nav ---------- */
-        nav {
-            position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 50;
-            width: min(1100px, 100% - 32px); height: 60px; padding: 0 10px 0 22px;
-            display: flex; align-items: center; justify-content: space-between;
-            background: #121212; border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,.18);
-        }
-        .nav-side { display: flex; gap: 6px; flex: 1; }
-        .nav-side.right { justify-content: flex-end; }
-        .nav-side a { padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; color: #d4d4d4; white-space: nowrap; transition: .25s; }
-        .nav-side a:hover { color: #fff; }
-        .nav-side a.active { color: var(--accent); }
-        .nav-logo { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; font-size: 18px; padding: 0 20px; }
-        .nav-logo span { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-size: 17px; font-weight: 800; }
-        .menu-btn { display: none; background: none; border: 0; color: #fff; font-size: 28px; cursor: pointer; padding: 6px 10px; }
-
-        /* ---------- Hero ---------- */
-        .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 110px; }
-        .hero-row { display: flex; align-items: center; justify-content: space-between; gap: 40px; width: 100%; }
-        .status { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); border: 1px solid var(--border); background: var(--card); padding: 6px 14px; border-radius: 999px; margin-bottom: 22px; }
-        .status .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 #22c55e88; animation: ping 2s infinite; }
-        @keyframes ping { 70% { box-shadow: 0 0 0 8px transparent; } }
-        .hero h1 { font-size: clamp(38px, 6vw, 60px); font-weight: 800; letter-spacing: -2px; line-height: 1.05; }
-        .hero h1 .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-        .hero .role { font-size: clamp(18px, 2.4vw, 22px); color: var(--muted); margin: 14px 0 18px; font-weight: 500; }
-        .hero .role #typed { color: var(--text); }
-        .hero .role .cursor { display: inline-block; width: 2px; height: 1.1em; background: var(--accent-2); vertical-align: -3px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
-        @keyframes blink { 50% { opacity: 0; } }
-        .hero p.desc { color: var(--muted); max-width: 520px; font-size: 16px; }
-        .meta { display: flex; flex-wrap: wrap; gap: 18px; margin: 22px 0 30px; font-size: 14px; color: var(--muted); }
-        .meta span { display: inline-flex; align-items: center; gap: 6px; }
-        .meta i { font-size: 18px; color: var(--accent); }
-        .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-        .btn {
-            display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px;
-            border-radius: 12px; font-size: 15px; font-weight: 600; transition: .25s; cursor: pointer;
-            border: 1px solid var(--border); background: var(--card); color: var(--text); font-family: inherit;
-        }
-        .btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(120, 50, 20, .08); }
-        .btn.primary { background: var(--grad); color: #fff; border-color: transparent; }
-        .btn.primary:hover { color: #fff; box-shadow: 0 10px 30px #f2541b40; }
-        .socials { display: flex; gap: 10px; margin-top: 26px; }
-        .socials a { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; color: var(--muted); border: 1px solid var(--border); background: var(--card); transition: .25s; }
-        .socials a:hover { color: var(--text); border-color: var(--accent); transform: translateY(-3px); }
-
-        .avatar-wrap { position: relative; flex-shrink: 0; width: 260px; height: 260px; }
-        .avatar-glow { position: absolute; inset: -14px; border-radius: 50%; background: conic-gradient(from 0deg, #ff6a2b, #ffb347, #ffd166, #ff6a2b); filter: blur(28px); opacity: .35; animation: rot 8s linear infinite; }
-        .avatar-ring { position: absolute; inset: 0; border-radius: 50%; padding: 3px; background: conic-gradient(from 0deg, #ff6a2b, #ffb347, #ffd166, #ff6a2b); animation: rot 8s linear infinite; }
-        @keyframes rot { to { transform: rotate(360deg); } }
-        .avatar { position: absolute; inset: 4px; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 30%, #f3edff, #e3dcff 70%); display: flex; align-items: flex-end; justify-content: center; }
-        .avatar img { width: 92%; }
-
-        /* ---------- Hero (centered stage) ---------- */
-        .hero2 { padding: 120px 16px 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden; }
-        .hello { position: relative; display: inline-block; font-weight: 600; font-size: 15px; padding: 6px 18px; border: 1.5px solid var(--text); border-radius: 999px 999px 999px 4px; margin-bottom: 14px; background: var(--card); }
-        .hello svg { position: absolute; top: -18px; right: -22px; width: 26px; height: 26px; color: var(--accent); }
-        .hero2 h1 { font-size: clamp(36px, 6.4vw, 78px); font-weight: 800; letter-spacing: -2px; line-height: 1.05; position: relative; z-index: 1; }
-        .hero2 h1 .hl { color: var(--accent); }
-        .hero2 h1 .line2 { display: block; min-height: 1.05em; }
-        .hero2 h1 .cursor { display: inline-block; width: 4px; height: .85em; background: var(--accent); vertical-align: -.05em; margin-left: 4px; animation: blink 1s steps(1) infinite; }
-
-        .stage { position: relative; width: min(1100px, 100%); display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; margin-top: -40px; }
-        .photo { position: relative; width: min(560px, 90vw); height: 470px; display: flex; justify-content: center; align-items: flex-end; }
-        .photo::before { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; aspect-ratio: 2/1; background: var(--accent); border-radius: 999px 999px 0 0; }
-        .photo::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 76%; aspect-ratio: 2/1; border-radius: 999px 999px 0 0; border: 2px dashed #ffffff66; border-bottom: 0; }
-        .photo img { position: relative; z-index: 1; height: 100%; width: auto; max-width: none; object-fit: contain; filter: drop-shadow(0 10px 30px rgba(0,0,0,.18)); }
-        .side { padding-bottom: 150px; text-align: left; }
-        .side.right { text-align: right; justify-self: end; }
-        .side .quote { font-size: 54px; line-height: .6; color: var(--text); font-family: Georgia, serif; font-weight: 700; }
-        .side p { color: var(--muted); max-width: 250px; font-size: 15px; margin-top: 10px; }
-        .side .big { font-size: 34px; font-weight: 800; letter-spacing: -1px; margin-top: 30px; line-height: 1; }
-        .side .small { color: var(--muted); font-size: 15px; }
-        .side .tag-line { display: inline-block; font-size: 20px; color: var(--muted); padding-bottom: 8px; border-bottom: 2px solid var(--text); margin-top: 4px; }
-        .side .company { font-size: 38px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; }
-        .side .company a:hover { color: var(--accent); }
-        .side .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 1.5px; }
-        .side .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: ping 2s infinite; box-shadow: 0 0 0 0 #22c55e88; }
-        .side .socials { justify-content: flex-end; margin-top: 22px; }
-
-        .cta-pill { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 3; display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(255,255,255,.25); backdrop-filter: blur(10px); border: 1.5px solid rgba(255,255,255,.6); }
-        .cta-pill a { display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; border-radius: 999px; font-weight: 600; font-size: 17px; white-space: nowrap; transition: .25s; }
-        .cta-pill .p1 { background: var(--accent); color: #fff; }
-        .cta-pill .p1:hover { background: #121212; }
-        .cta-pill .p2 { background: #fff; color: var(--text); border: 1.5px solid var(--text); }
-        .cta-pill .p2:hover { background: #121212; color: #fff; }
-        .arrow-doodle { position: absolute; left: calc(50% - 300px); bottom: 40px; width: 90px; color: var(--text); z-index: 2; }
-
-        @media (max-width: 960px) {
-            .stage { grid-template-columns: 1fr 1fr; margin-top: 10px; }
-            .photo { grid-column: 1 / -1; grid-row: 1; justify-self: center; height: 400px; }
-            .side { padding: 30px 0 0; grid-row: 2; }
-            .cta-pill { bottom: auto; top: 330px; }
-            .arrow-doodle { display: none; }
-        }
-        @media (max-width: 760px) {
-            .nav-side { display: none; }
-            .menu-btn { display: block; }
-            nav { padding-left: 10px; }
-            nav.open { height: auto; flex-wrap: wrap; border-radius: 26px; padding-top: 10px; padding-bottom: 12px; }
-            nav.open .nav-side { display: flex; flex-direction: column; flex-basis: 100%; order: 3; gap: 0; }
-            nav.open .nav-side.right { justify-content: flex-start; }
-            nav.open .nav-side a { padding: 10px 14px; }
-            .photo { height: 330px; }
-            .cta-pill { top: 262px; }
-            .cta-pill a { padding: 11px 20px; font-size: 15px; }
-            .side .company { font-size: 30px; }
-            .side .big { font-size: 28px; }
-        }
-        @media (max-width: 480px) {
-            .stage { grid-template-columns: 1fr; }
-            .side.right { text-align: left; justify-self: start; grid-row: 3; }
-            .side .socials { justify-content: flex-start; }
-        }
-
-        /* ---------- Cards ---------- */
-        .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; transition: .3s; box-shadow: 0 2px 10px rgba(120, 50, 20, .04); }
-        .card:hover { border-color: #f8cdb9; box-shadow: 0 12px 34px rgba(120, 50, 20, .1); }
-
-        .about p { color: var(--muted); margin-bottom: 14px; font-size: 16px; }
-        .about p strong { color: var(--text); font-weight: 600; }
-        .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
-        .fact { text-align: center; padding: 20px 14px; }
-        .fact h3 { font-size: 26px; font-weight: 800; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-        .fact p { color: var(--muted); font-size: 13px; margin: 0; }
-
-        /* Timeline (experience + education) */
-        .tl { display: grid; gap: 14px; }
-        .tl-item { display: flex; gap: 18px; }
-        .tl-logo { width: 48px; height: 48px; flex-shrink: 0; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: #f2541b12; color: var(--accent); border: 1px solid #f2541b26; }
-        .tl-body { flex: 1; min-width: 0; }
-        .tl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-        .tl-head h3 { font-size: 17px; font-weight: 600; }
-        .tl-head .date { font-size: 13px; color: var(--dim); }
-        .tl-body .org { color: var(--accent-2); font-size: 14px; font-weight: 500; }
-        .tl-body ul { margin-top: 10px; padding-left: 18px; color: var(--muted); font-size: 15px; }
-        .tl-body ul li { margin-bottom: 4px; }
-        .pill { display: inline-block; font-size: 12px; padding: 2px 10px; border-radius: 99px; background: #22c55e1a; color: #15803d; border: 1px solid #22c55e40; margin-left: 6px; vertical-align: 2px; }
-
-        /* Skills */
-        .skill-group { margin-bottom: 24px; }
-        .skill-group h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--dim); margin-bottom: 12px; font-weight: 600; }
-        .chips { display: flex; flex-wrap: wrap; gap: 10px; }
-        .chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 10px; font-size: 14px; font-weight: 500; background: var(--card); border: 1px solid var(--border); transition: .25s; }
-        .chip i { font-size: 18px; }
-        .chip img { width: 18px; height: 18px; }
-        .chip:hover { border-color: var(--accent); transform: translateY(-2px); }
-
-        /* Projects */
-        .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-        .project { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
-        .project-img { aspect-ratio: 16/9; overflow: hidden; background: linear-gradient(135deg, #fff1e8, #ffe6d6); display: grid; place-items: center; border-bottom: 1px solid var(--border); }
-        .project-img img { width: 100%; height: 100%; object-fit: cover; transition: .5s; }
-        .project:hover .project-img img { transform: scale(1.05); }
-        .project-img i { font-size: 56px; color: var(--accent); opacity: .75; }
-        .project-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
-        .project-body h3 { font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-        .project-body h3 a { color: var(--muted); font-size: 20px; transition: .25s; }
-        .project-body h3 a:hover { color: var(--text); transform: translate(2px, -2px); }
-        .project-body p { color: var(--muted); font-size: 14.5px; margin: 8px 0 16px; flex: 1; }
-        .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-        .tags span { font-size: 12px; padding: 3px 10px; border-radius: 6px; background: #f2541b0a; color: var(--muted); border: 1px solid var(--border); }
-        .project-links { display: flex; gap: 10px; }
-        .project-links a { font-size: 13px; padding: 7px 14px; }
-
-        /* ---------- Shared ---------- */
-        .hl { color: var(--accent); }
-        .center-title { text-align: center; font-size: clamp(28px, 4vw, 42px); font-weight: 800; letter-spacing: -1px; line-height: 1.15; margin-bottom: 50px; }
-        .btn-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--accent); color: #fff; padding: 12px 24px; border-radius: 999px; font-weight: 600; white-space: nowrap; transition: .25s; }
-        .btn-pill i { transform: rotate(45deg); font-size: 20px; }
-        .btn-pill:hover { background: #121212; }
-        .btn-outline-pill { display: inline-block; padding: 11px 34px; border-radius: 999px; border: 1.5px solid var(--accent); color: var(--accent); font-weight: 600; font-size: 17px; transition: .25s; }
-        .btn-outline-pill:hover { background: var(--accent); color: #fff; }
-
-        /* ---------- Services (dark panel) ---------- */
-        #services { padding-top: 40px; }
-        .dark-panel { background: #1c1c1c; color: #fff; border-radius: 32px; padding: clamp(28px, 4vw, 48px); }
-        .panel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; padding-bottom: 26px; border-bottom: 1px solid #ffffff22; margin-bottom: 34px; }
-        .panel-head h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 700; letter-spacing: -1px; }
-        .panel-head p { color: #bdbdbd; max-width: 380px; font-size: 15px; }
-        .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-        .svc { position: relative; background: #2b2b2b; border-radius: 22px; overflow: hidden; transition: .3s; display: block; }
-        .svc h3 { font-size: 21px; font-weight: 600; padding: 22px 22px 18px; border-bottom: 1px solid #ffffff1a; }
-        .svc-shot { margin: 24px 0 0 22px; height: 190px; border-radius: 14px 0 0 0; overflow: hidden; box-shadow: 0 -8px 0 -2px #ffffff14, 0 -16px 0 -6px #ffffff0c; }
-        .svc-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: .5s; }
-        .svc-go { position: absolute; right: 14px; bottom: 14px; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; background: #3a3a3a; color: #fff; outline: 8px solid #2b2b2b; transition: .3s; }
-        .svc-go i { transform: rotate(45deg); }
-        .svc.featured, .svc:hover { background: var(--accent); }
-        .svc.featured h3, .svc:hover h3 { border-color: #ffffff40; }
-        .svc.featured .svc-go, .svc:hover .svc-go { background: #fff; color: var(--accent); outline-color: var(--accent); }
-        .svc:hover .svc-shot img { transform: scale(1.04); }
-
-        /* ---------- Experience (center timeline) ---------- */
-        .xp { max-width: 900px; margin: 0 auto; }
-        .xp-row { display: grid; grid-template-columns: 1fr 60px 1.2fr; align-items: start; position: relative; padding-bottom: 38px; }
-        .xp-row:not(:last-child)::after { content: ''; position: absolute; left: calc((100% - 60px) * 1 / 2.2 + 30px); top: 30px; bottom: 0; border-left: 2px dashed #cfc6bf; transform: translateX(-1px); }
-        .xp-left { text-align: right; padding-top: 2px; }
-        .xp-left h3, .xp-right h3 { font-size: 21px; font-weight: 700; letter-spacing: -.3px; }
-        .xp-left h3 a:hover { color: var(--accent); }
-        .xp-left span { color: var(--muted); font-size: 14px; }
-        .xp-right p { color: var(--muted); font-size: 15px; margin-top: 4px; }
-        .xp-dot { justify-self: center; width: 22px; height: 22px; border-radius: 50%; background: #3a3a3a; margin-top: 6px; outline: 2px dashed #3a3a3a; outline-offset: 3px; position: relative; z-index: 1; }
-        .xp-dot.on { background: var(--accent); outline-color: var(--accent); }
-
-        /* ---------- Why hire me ---------- */
-        .why-card { background: #f1efed; border-radius: 32px; padding: clamp(28px, 4vw, 56px); display: grid; grid-template-columns: 1fr 1.1fr; gap: 50px; align-items: center; }
-        .why-photo { position: relative; aspect-ratio: 1; max-width: 400px; width: 100%; justify-self: center; border-radius: 50%; background: var(--accent); overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
-        .why-photo img { width: 82%; position: relative; z-index: 1; }
-        .why-dots { position: absolute; top: 4%; right: 4%; width: 90px; color: #1c1c1c; z-index: 2; }
-        .why-text h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; letter-spacing: -1px; line-height: 1.15; }
-        .why-text p { color: var(--muted); margin: 16px 0 26px; max-width: 480px; }
-        .why-stats { display: flex; gap: 40px; margin-bottom: 30px; flex-wrap: wrap; }
-        .why-stats strong { display: block; font-size: 28px; font-weight: 800; }
-        .why-stats span { color: var(--muted); font-size: 14px; }
-
-        /* ---------- Projects carousel ---------- */
-        .row-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 36px; flex-wrap: wrap; }
-        .row-head h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; letter-spacing: -1px; line-height: 1.15; }
-        .carousel { position: relative; }
-        .track { display: grid; grid-auto-flow: column; grid-auto-columns: calc(50% - 12px); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 6px 2px 10px; }
-        .track::-webkit-scrollbar { display: none; }
-        .slide { scroll-snap-align: start; text-align: center; }
-        .slide-shot { display: block; border-radius: 26px; overflow: hidden; border: 6px solid #fff; box-shadow: 0 10px 30px rgba(0,0,0,.08); aspect-ratio: 16/10; }
-        .slide-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: .5s; }
-        .slide-shot:hover img { transform: scale(1.04); }
-        .slide-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 20px 0 12px; }
-        .slide-tags span { background: #eeeae6; padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; }
-        .slide h3 { font-size: 20px; font-weight: 700; }
-        .slide h3 a { display: inline-flex; align-items: center; gap: 10px; }
-        .slide h3 .go { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 16px; }
-        .slide h3 .go i { transform: rotate(45deg); }
-        .slide p { color: var(--muted); font-size: 15px; max-width: 460px; margin: 8px auto 0; }
-        .car-btn { position: absolute; top: calc(50% - 90px); z-index: 2; width: 52px; height: 52px; border-radius: 50%; border: 5px solid var(--bg); display: grid; place-items: center; font-size: 26px; color: #fff; cursor: pointer; transition: .25s; }
-        .car-btn.prev { left: -20px; background: #3a3a3a; }
-        .car-btn.next { right: -20px; background: var(--accent); }
-        .car-btn:hover { transform: scale(1.08); }
-
-        /* ---------- CTA + ribbon ---------- */
-        .cta { text-align: center; padding-bottom: 50px; }
-        .cta .center-title { margin-bottom: 30px; }
-        .cta-form { display: flex; align-items: center; gap: 10px; max-width: 560px; margin: 0 auto; padding: 6px 6px 6px 8px; border: 1.5px solid #cfc6bf; border-radius: 999px; background: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.05); }
-        .cta-ico { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: #ffe1d4; color: var(--accent); display: grid; place-items: center; font-size: 20px; }
-        .cta-form input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 15px; background: transparent; color: var(--text); }
-        .cta-form button { border: 0; background: var(--accent); color: #fff; font: inherit; font-weight: 600; padding: 11px 22px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: .25s; }
-        .cta-form button:hover { background: #121212; }
-        .cta-checks { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 36px; margin-top: 22px; font-size: 14px; color: var(--muted); }
-        .cta-checks i { color: var(--accent); font-size: 20px; vertical-align: -4px; }
-        .ribbon { background: var(--accent); color: #fff; transform: rotate(-3deg); margin: 30px -30px 70px; padding: 18px 0; overflow: hidden; }
-        .ribbon-track { display: flex; width: max-content; animation: ribbon 32s linear infinite; }
-        .ribbon-track span { font-size: clamp(22px, 3vw, 32px); font-weight: 600; white-space: nowrap; display: inline-flex; align-items: center; }
-        .ribbon-track span::after { content: '\2726'; margin: 0 26px; font-size: .8em; }
-        @keyframes ribbon { to { transform: translateX(-50%); } }
-
-        /* ---------- Footer ---------- */
-        .site-footer { width: min(1100px, 100% - 32px); margin: 0 auto 30px; }
-        .foot-panel { background: #1c1c1c; color: #e5e5e5; border-radius: 32px; padding: clamp(28px, 4vw, 48px); }
-        .foot-top { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid #ffffff22; }
-        .foot-top h2 { font-size: clamp(26px, 3.6vw, 38px); font-weight: 600; color: #fff; }
-        .foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1.2fr; gap: 40px; padding: 34px 0; border-bottom: 1px solid #ffffff22; }
-        .foot-bio { color: #a3a3a3; font-size: 14px; margin: 16px 0 20px; max-width: 340px; }
-        .foot-social { display: flex; gap: 10px; }
-        .foot-social a { width: 38px; height: 38px; border-radius: 50%; background: #333; display: grid; place-items: center; font-size: 18px; transition: .25s; }
-        .foot-social a:hover { background: var(--accent); }
-        .foot-grid h4 { color: var(--accent); font-weight: 600; margin-bottom: 14px; }
-        .foot-grid a, .foot-grid span { display: block; color: #cfcfcf; font-size: 14px; margin-bottom: 10px; word-break: break-word; }
-        .foot-grid a:hover { color: #fff; }
-        .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 24px; font-size: 14px; color: #a3a3a3; }
-        .foot-bottom b { font-weight: 600; }
-        .foot-grid .nav-logo { display: inline-flex; margin: 0; color: #fff; font-size: 18px; }
-        .foot-grid .foot-social a { display: grid; margin: 0; color: #fff; }
-        .foot-grid .nav-logo span { display: grid; margin: 0; color: #fff; font-size: 17px; }
-
-        @media (max-width: 900px) {
-            .svc-grid { grid-template-columns: 1fr; }
-            .why-card { grid-template-columns: 1fr; }
-            .track { grid-auto-columns: 100%; }
-            .foot-grid { grid-template-columns: 1fr 1fr; }
-            .foot-grid > div:first-child { grid-column: 1 / -1; }
-        }
-        @media (max-width: 640px) {
-            .xp-row { grid-template-columns: 42px 1fr; grid-template-areas: "dot left" "dot right"; padding-bottom: 30px; }
-            .xp-row:not(:last-child)::after { left: 12px; top: 30px; }
-            .xp-dot { grid-area: dot; justify-self: start; margin-left: 3px; width: 18px; height: 18px; margin-top: 4px; }
-            .xp-left { grid-area: left; text-align: left; }
-            .xp-right { grid-area: right; margin-top: 8px; }
-            .car-btn.prev { left: 4px; } .car-btn.next { right: 4px; }
-            .car-btn { top: 25%; width: 44px; height: 44px; font-size: 22px; }
-            .cta-form button { padding: 11px 16px; }
-            .foot-grid { grid-template-columns: 1fr; }
-        }
-
-        /* Fade-in */
-        .fade { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
-        .fade.in { opacity: 1; transform: none; }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation: none !important; transition: none !important; }
-            .fade { opacity: 1; transform: none; }
-        }
-
-        /* Responsive */
-        @media (max-width: 760px) {
-            .hero-row { flex-direction: column-reverse; text-align: center; }
-            .hero p.desc { margin-inline: auto; }
-            .meta, .actions, .socials { justify-content: center; }
-            .avatar-wrap { width: 200px; height: 200px; }
-            .projects { grid-template-columns: 1fr; }
-            .facts { grid-template-columns: 1fr; }
-            .tl-item { gap: 14px; }
-            .tl-logo { width: 40px; height: 40px; font-size: 19px; }
-        }
-    </style>
+	<!-- Place favicon.ico in the root directory -->
+	<link rel="icon" type="image/svg+xml" href="assets/img/logo/favicon.svg">
+	<!-- ========== Start Stylesheet ========== -->
+	<link href="assets/css/bootstrap.min.css" rel="stylesheet" />
+	<link href="assets/css/fontawesome.min.css" rel="stylesheet" />
+	<link href="assets/css/magnific-popup.css" rel="stylesheet" />
+	<link href="assets/css/owl.carousel.min.css" rel="stylesheet" />
+	<link href="assets/css/owl.theme.default.min.css" rel="stylesheet" />
+	<link href="assets/css/animate.css" rel="stylesheet" />
+	<link href="assets/css/flaticon-set.css" rel="stylesheet" />
+	<link href="assets/css/themify-icons.css" rel="stylesheet" />
+	<link href="style.css" rel="stylesheet">
+	<link href="assets/css/responsive.css" rel="stylesheet" />
+		<link href="assets/css/portfolio.css" rel="stylesheet" />
+	<!-- ========== End Stylesheet ========== -->
+  
+	<script>document.documentElement.classList.add("pf-js");</script>
 </head>
-<body>
-    <div class="bg" aria-hidden="true">
-        <div class="grid"></div>
-        <div class="orb o1"></div>
-        <div class="orb o2"></div>
-        <div class="orb o3"></div>
-    </div>
 
-    <nav id="nav">
-        <div class="nav-side">
-            <a href="#hero" class="active">Home</a>
-            <a href="#services">Services</a>
-            <a href="#about">About</a>
-            <a href="#experience">Experience</a>
-        </div>
-        <a href="#hero" class="nav-logo"><span>S</span> Siam</a>
-        <div class="nav-side right">
-            <a href="#projects">Projects</a>
-            <a href="#skills">Skills</a>
-            <a href="#contact">Contact</a>
-        </div>
-        <button class="menu-btn" id="menuBtn" aria-label="Menu"><i class='bx bx-menu'></i></button>
-    </nav>
+<body id="bdy" class="scroll-style">		
 
-    <!-- ========== HERO ========== -->
-    <section class="hero2" id="hero">
-        <div class="hello fade">Hello!
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14 L9 9"/><path d="M11 18 L13 11"/><path d="M15 6 L20 3"/></svg>
-        </div>
-        <h1 class="fade">I'm <span class="hl">Shanjid,</span><span class="line2"><span id="typed">Software Engineer</span><span class="cursor"></span></span></h1>
-
-        <div class="stage">
-            <div class="side left fade">
-                <div class="quote">&ldquo;</div>
-                <p>I build fast, responsive and user-friendly web apps, from e-commerce stores to HR systems and AI tools.</p>
-                <div class="big">5+</div>
-                <div class="small">Live Projects Delivered</div>
-            </div>
-
-            <div class="photo fade">
-                <img src="Siam.png" alt="Shanjid Amin Siam">
-            </div>
-
-            <div class="side right fade">
-                <div class="eyebrow"><span class="dot"></span> Currently at</div>
-                <div class="company"><a href="https://tenels.com/" target="_blank" rel="noopener">Tenels</a></div>
-                <div class="tag-line">Software Engineer</div>
-                <div class="socials">
-                    <a href="https://github.com/Shanjid188" target="_blank" rel="noopener" aria-label="GitHub"><i class='bx bxl-github'></i></a>
-                    <a href="https://www.linkedin.com/in/shanjid-amin-siam-1908ba260/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
-                    <a href="https://www.facebook.com/siam.shanjid" target="_blank" rel="noopener" aria-label="Facebook"><i class='bx bxl-facebook'></i></a>
-                </div>
-            </div>
-
-            <svg class="arrow-doodle" viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6 C 0 40, 30 70, 85 62"/><path d="M74 52 L86 62 L72 70"/></svg>
-            <div class="cta-pill">
-                <a href="#projects" class="p1">Portfolio <i class='bx bx-up-arrow-alt' style="transform:rotate(45deg)"></i></a>
-                <a href="#contact" class="p2">Hire Me</a>
-            </div>
-        </div>
-    </section>
-
-    <main class="wrap">
-        <!-- ========== SERVICES ========== -->
-        <section id="services">
-            <div class="dark-panel fade">
-                <div class="panel-head">
-                    <h2>What I <span class="hl">Build</span></h2>
-                    <p>From online stores to internal business tools and AI products, I build web software that real businesses use every day.</p>
-                </div>
-                <div class="svc-grid">
-                    <a href="#projects" class="svc">
-                        <h3>E-Commerce Websites</h3>
-                        <div class="svc-shot"><img src="aks-mart.png" alt="" loading="lazy"></div>
-                        <span class="svc-go"><i class='bx bx-up-arrow-alt'></i></span>
-                    </a>
-                    <a href="#projects" class="svc featured">
-                        <h3>Business Systems</h3>
-                        <div class="svc-shot"><img src="tenels-hrm.png" alt="" loading="lazy"></div>
-                        <span class="svc-go"><i class='bx bx-up-arrow-alt'></i></span>
-                    </a>
-                    <a href="#projects" class="svc">
-                        <h3>AI-Powered Apps</h3>
-                        <div class="svc-shot"><img src="tenels-ai.png" alt="" loading="lazy"></div>
-                        <span class="svc-go"><i class='bx bx-up-arrow-alt'></i></span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========== ABOUT ========== -->
-        <section class="about" id="about">
-            <h2 class="section-title fade"><span class="mono">01.</span> About Me</h2>
-            <div class="fade">
-                <p>I'm <strong>Shekh Md. Shanjid Amin</strong>, a Computer Science &amp; Engineering graduate (2025) from the <strong>University of Asia Pacific</strong>. I'm currently working at <strong><a href="https://tenels.com/" target="_blank" rel="noopener">Tenels</a></strong>, where I enjoy turning ideas into responsive, user-friendly websites and writing clean, well-structured code.</p>
-                <p>My foundation is in <strong>HTML, CSS and JavaScript</strong> on the front end and <strong>Java and Python (Django)</strong> on the back end. As President of the CSE Math Club, I've organised coding competitions and problem-solving sessions. I'm always eager to learn new technologies.</p>
-            </div>
-            <div class="facts">
-                <div class="card fact fade"><h3>3.80</h3><p>CGPA at UAP</p></div>
-                <div class="card fact fade"><h3>5+</h3><p>Projects built</p></div>
-                <div class="card fact fade"><h3>5.00</h3><p>GPA in SSC &amp; HSC</p></div>
-            </div>
-        </section>
-
-        <!-- ========== EXPERIENCE ========== -->
-        <section id="experience">
-            <h2 class="center-title fade">My Work <span class="hl">Experience</span></h2>
-            <div class="xp">
-                <div class="xp-row fade">
-                    <div class="xp-left"><h3><a href="https://tenels.com/" target="_blank" rel="noopener">Tenels</a></h3><span>Jun 2026 &ndash; Present</span></div>
-                    <div class="xp-dot on"></div>
-                    <div class="xp-right"><h3>Software Engineer <span class="pill">Current</span></h3><p>Building client websites and in-house products, including the Tenels HRM system and the Tenels AI business assistant.</p></div>
-                </div>
-                <div class="xp-row fade">
-                    <div class="xp-left"><h3><a href="https://eutropia-it.com/" target="_blank" rel="noopener">Eutropia IT Solutions</a></h3><span>Nov 2025 &ndash; Jun 2026 &middot; Hybrid</span></div>
-                    <div class="xp-dot"></div>
-                    <div class="xp-right"><h3>Software Engineer</h3><p>Moved into a permanent role after the internship and developed features for client web applications.</p></div>
-                </div>
-                <div class="xp-row fade">
-                    <div class="xp-left"><h3><a href="https://eutropia-it.com/" target="_blank" rel="noopener">Eutropia IT Solutions</a></h3><span>Jul 2025 &ndash; Nov 2025 &middot; Hybrid</span></div>
-                    <div class="xp-dot on"></div>
-                    <div class="xp-right"><h3>Software Engineering Intern</h3><p>Completed a 5-month internship working on real projects with the development team.</p></div>
-                </div>
-                <div class="xp-row fade">
-                    <div class="xp-left"><h3>University of Asia Pacific</h3><span>Dept. of CSE</span></div>
-                    <div class="xp-dot"></div>
-                    <div class="xp-right"><h3>President, Math Club</h3><p>Organised coding competitions and problem-solving sessions, and helped run workshops on algorithms and data structures.</p></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========== WHY HIRE ME ========== -->
-        <section id="why">
-            <div class="why-card fade">
-                <div class="why-photo">
-                    <svg class="why-dots" viewBox="0 0 80 80" aria-hidden="true"><g fill="currentColor">
-                        <circle cx="8" cy="8" r="3"/><circle cx="28" cy="8" r="3"/><circle cx="48" cy="8" r="3"/>
-                        <circle cx="18" cy="26" r="3"/><circle cx="38" cy="26" r="3"/><circle cx="58" cy="26" r="3"/>
-                        <circle cx="28" cy="44" r="3"/><circle cx="48" cy="44" r="3"/><circle cx="68" cy="44" r="3"/>
-                        <circle cx="38" cy="62" r="3"/><circle cx="58" cy="62" r="3"/></g></svg>
-                    <img src="Siam.png" alt="Shanjid Amin Siam">
-                </div>
-                <div class="why-text">
-                    <h2>Why <span class="hl">Hire Me</span> for Your Next Project?</h2>
-                    <p>I've shipped live products for real businesses, from multi-category e-commerce stores to an HR system and a voice AI assistant. I care about clean code, fast pages and interfaces people enjoy using.</p>
-                    <div class="why-stats">
-                        <div><strong>5+</strong><span>Live Projects</span></div>
-                        <div><strong>2</strong><span>Companies</span></div>
-                        <div><strong>3.80</strong><span>CGPA in CSE</span></div>
-                    </div>
-                    <a href="#contact" class="btn-outline-pill">Hire Me</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========== PROJECTS ========== -->
-        <section id="projects">
-            <div class="row-head fade">
-                <h2>Take a Look at<br>My <span class="hl">Projects</span></h2>
-                <a href="https://github.com/Shanjid188" target="_blank" rel="noopener" class="btn-pill">GitHub <i class='bx bx-up-arrow-alt'></i></a>
-            </div>
-            <div class="carousel fade">
-                <button class="car-btn prev" aria-label="Previous project"><i class='bx bx-left-arrow-alt'></i></button>
-                <div class="track" id="track">
-                    <article class="slide">
-                        <a href="https://aksmartbd.com/" target="_blank" rel="noopener" class="slide-shot"><img src="aks-mart.png" alt="" loading="lazy"></a>
-                        <div class="slide-tags"><span>E-Commerce</span><span>Bilingual</span><span>Payments</span></div>
-                        <h3><a href="https://aksmartbd.com/" target="_blank" rel="noopener">AKS Mart &mdash; E-Commerce <span class="go"><i class='bx bx-up-arrow-alt'></i></span></a></h3>
-                        <p>Multi-category online store (food, craft, home, beauty, print) with Bangla/English support, product search, wishlist, cart, order tracking and bKash/Nagad/Cash on Delivery payments.</p>
-                    </article>
-                    <article class="slide">
-                        <a href="https://hrm.tenels.com/" target="_blank" rel="noopener" class="slide-shot"><img src="tenels-hrm.png" alt="" loading="lazy"></a>
-                        <div class="slide-tags"><span>Web App</span><span>Dashboard</span><span>Role-Based Access</span></div>
-                        <h3><a href="https://hrm.tenels.com/" target="_blank" rel="noopener">Tenels HRM &mdash; HR Management <span class="go"><i class='bx bx-up-arrow-alt'></i></span></a></h3>
-                        <p>Human resource system for attendance, leave, approvals and payroll, with separate access for CEO, HR Admin, HR Executive, Team Lead and Employee.</p>
-                    </article>
-                    <article class="slide">
-                        <a href="https://ai.tenels.com/" target="_blank" rel="noopener" class="slide-shot"><img src="tenels-ai.png" alt="" loading="lazy"></a>
-                        <div class="slide-tags"><span>AI</span><span>Voice Assistant</span><span>Bilingual</span></div>
-                        <h3><a href="https://ai.tenels.com/" target="_blank" rel="noopener">Tenels AI &mdash; Business AI Assistant <span class="go"><i class='bx bx-up-arrow-alt'></i></span></a></h3>
-                        <p>Voice-first AI assistant that analyses any business and suggests growth plans. Tap to talk or type, with spoken answers in English and Bangla.</p>
-                    </article>
-                    <article class="slide">
-                        <a href="https://www.etctuition.com/" target="_blank" rel="noopener" class="slide-shot"><img src="etc-tuition.png" alt="" loading="lazy"></a>
-                        <div class="slide-tags"><span>Web App</span><span>PWA</span><span>Job Board</span></div>
-                        <h3><a href="https://www.etctuition.com/" target="_blank" rel="noopener">ETC Tuition &mdash; Tutor Platform <span class="go"><i class='bx bx-up-arrow-alt'></i></span></a></h3>
-                        <p>Tutor-matching platform for Bangladesh: hire a tutor, register as a tutor, browse tuition offers by district and a tuition job board. Installable as an app.</p>
-                    </article>
-                    <article class="slide">
-                        <a href="https://falaqfood.com/" target="_blank" rel="noopener" class="slide-shot"><img src="falaq-food.png" alt="" loading="lazy"></a>
-                        <div class="slide-tags"><span>E-Commerce</span><span>Responsive</span><span>Order Tracking</span></div>
-                        <h3><a href="https://falaqfood.com/" target="_blank" rel="noopener">Falaq Food &mdash; Organic Food Store <span class="go"><i class='bx bx-up-arrow-alt'></i></span></a></h3>
-                        <p>E-commerce store for natural and organic food (honey, dates, nuts, pickles, masala, tea) with category browsing, search, offers, cart, order tracking and a blog.</p>
-                    </article>
-                </div>
-                <button class="car-btn next" aria-label="Next project"><i class='bx bx-right-arrow-alt'></i></button>
-            </div>
-        </section>
-
-        <!-- ========== SKILLS ========== -->
-        <section id="skills">
-            <h2 class="section-title fade"><span class="mono">02.</span> Skills &amp; Technologies</h2>
-            <div class="skill-group fade">
-                <h4>Languages</h4>
-                <div class="chips">
-                    <span class="chip"><i class="devicon-javascript-plain colored"></i> JavaScript</span>
-                    <span class="chip"><i class="devicon-typescript-plain colored"></i> TypeScript</span>
-                    <span class="chip"><i class="devicon-python-plain colored"></i> Python</span>
-                    <span class="chip"><i class="devicon-java-plain colored"></i> Java</span>
-                    <span class="chip"><i class="devicon-php-plain colored"></i> PHP</span>
-                    <span class="chip"><i class="devicon-c-plain colored"></i> C</span>
-                    <span class="chip"><i class="devicon-cplusplus-plain colored"></i> C++</span>
-                </div>
-            </div>
-            <div class="skill-group fade">
-                <h4>Frontend</h4>
-                <div class="chips">
-                    <span class="chip"><i class="devicon-html5-plain colored"></i> HTML</span>
-                    <span class="chip"><i class="devicon-css3-plain colored"></i> CSS</span>
-                    <span class="chip"><i class="devicon-react-original colored"></i> React</span>
-                    <span class="chip"><i class="devicon-nextjs-plain"></i> Next.js</span>
-                    <span class="chip"><i class="devicon-angularjs-plain colored"></i> Angular</span>
-                    <span class="chip"><i class="devicon-vuejs-plain colored"></i> Vue.js</span>
-                    <span class="chip"><i class="devicon-tailwindcss-original colored"></i> Tailwind CSS</span>
-                    <span class="chip"><i class="devicon-bootstrap-plain colored"></i> Bootstrap</span>
-                    <span class="chip"><i class="devicon-sass-original colored"></i> Sass</span>
-                    <span class="chip"><i class="devicon-jquery-plain colored"></i> jQuery</span>
-                    <span class="chip"><i class="devicon-redux-original colored"></i> Redux</span>
-                </div>
-            </div>
-            <div class="skill-group fade">
-                <h4>Backend &amp; Frameworks</h4>
-                <div class="chips">
-                    <span class="chip"><i class="devicon-nodejs-plain colored"></i> Node.js</span>
-                    <span class="chip"><i class="devicon-express-original"></i> Express.js</span>
-                    <span class="chip"><i class="devicon-django-plain colored"></i> Django</span>
-                    <span class="chip"><i class="devicon-flask-original"></i> Flask</span>
-                    <span class="chip"><i class="devicon-fastapi-plain colored"></i> FastAPI</span>
-                    <span class="chip"><i class="devicon-laravel-original colored"></i> Laravel</span>
-                    <span class="chip"><i class="devicon-spring-original colored"></i> Spring Boot</span>
-                    <span class="chip"><i class='bx bx-transfer-alt' style="color:var(--accent)"></i> REST API</span>
-                    <span class="chip"><i class="devicon-graphql-plain colored"></i> GraphQL</span>
-                </div>
-            </div>
-            <div class="skill-group fade">
-                <h4>Databases &amp; Cloud</h4>
-                <div class="chips">
-                    <span class="chip"><i class="devicon-mysql-plain colored"></i> MySQL</span>
-                    <span class="chip"><i class="devicon-postgresql-plain colored"></i> PostgreSQL</span>
-                    <span class="chip"><i class="devicon-mongodb-plain colored"></i> MongoDB</span>
-                    <span class="chip"><i class="devicon-firebase-plain colored"></i> Firebase</span>
-                    <span class="chip"><i class="devicon-supabase-plain colored"></i> Supabase</span>
-                    <span class="chip"><i class="devicon-redis-plain colored"></i> Redis</span>
-                    <span class="chip"><i class="devicon-amazonwebservices-plain-wordmark colored"></i> AWS</span>
-                    <span class="chip"><i class="devicon-vercel-original"></i> Vercel</span>
-                    <span class="chip"><i class="devicon-netlify-plain colored"></i> Netlify</span>
-                </div>
-            </div>
-            <div class="skill-group fade">
-                <h4>CMS &amp; E-Commerce</h4>
-                <div class="chips">
-                    <span class="chip"><i class="devicon-wordpress-plain colored"></i> WordPress</span>
-                    <span class="chip"><i class="devicon-woocommerce-plain colored"></i> WooCommerce</span>
-                    <span class="chip"><img src="https://cdn.simpleicons.org/shopify" alt="" width="18" height="18"> Shopify</span>
-                </div>
-            </div>
-            <div class="skill-group fade">
-                <h4>Tools &amp; DevOps</h4>
-                <div class="chips">
-                    <span class="chip"><i class="devicon-git-plain colored"></i> Git</span>
-                    <span class="chip"><i class="devicon-github-original"></i> GitHub</span>
-                    <span class="chip"><i class="devicon-docker-plain colored"></i> Docker</span>
-                    <span class="chip"><i class="devicon-linux-plain"></i> Linux</span>
-                    <span class="chip"><i class="devicon-vscode-plain colored"></i> VS Code</span>
-                    <span class="chip"><i class="devicon-postman-plain colored"></i> Postman</span>
-                    <span class="chip"><i class="devicon-npm-original-wordmark colored"></i> npm</span>
-                    <span class="chip"><i class="devicon-vitejs-plain colored"></i> Vite</span>
-                    <span class="chip"><i class="devicon-figma-plain colored"></i> Figma</span>
-                    <span class="chip"><i class="devicon-jira-plain colored"></i> Jira</span>
-                </div>
-            </div>
-            <div class="skill-group fade">
-                <h4>AI Tools</h4>
-                <div class="chips">
-                    <span class="chip"><img src="https://cdn.simpleicons.org/claude" alt="" width="18" height="18"> Claude</span>
-                    <span class="chip"><i class='bx bx-bot' style="color:var(--accent)"></i> ChatGPT</span>
-                    <span class="chip"><img src="https://cdn.simpleicons.org/cursor" alt="" width="18" height="18"> Cursor</span>
-                    <span class="chip"><img src="https://cdn.simpleicons.org/githubcopilot" alt="" width="18" height="18"> GitHub Copilot</span>
-                    <span class="chip"><img src="https://cdn.simpleicons.org/googlegemini" alt="" width="18" height="18"> Gemini</span>
-                    <span class="chip"><img src="https://cdn.simpleicons.org/windsurf" alt="" width="18" height="18"> Windsurf</span>
-                    <span class="chip"><img src="https://cdn.simpleicons.org/v0" alt="" width="18" height="18"> v0</span>
-                    <span class="chip"><img src="https://cdn.simpleicons.org/perplexity" alt="" width="18" height="18"> Perplexity</span>
-                    <span class="chip"><img src="https://cdn.simpleicons.org/deepseek" alt="" width="18" height="18"> DeepSeek</span>
-                    <span class="chip"><img src="https://cdn.simpleicons.org/huggingface" alt="" width="18" height="18"> Hugging Face</span>
-                </div>
-            </div>
-            <div class="skill-group fade">
-                <h4>Core Concepts</h4>
-                <div class="chips">
-                    <span class="chip"><i class='bx bx-git-repo-forked' style="color:var(--accent)"></i> Data Structures &amp; Algorithms</span>
-                    <span class="chip"><i class='bx bx-cube' style="color:var(--accent)"></i> OOP</span>
-                    <span class="chip"><i class='bx bx-mobile-alt' style="color:var(--accent)"></i> Responsive Design</span>
-                    <span class="chip"><i class='bx bx-search-alt' style="color:var(--accent)"></i> SEO Basics</span>
-                    <span class="chip"><i class='bx bx-group' style="color:var(--accent)"></i> Agile / Scrum</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========== EDUCATION ========== -->
-        <section id="education">
-            <h2 class="section-title fade"><span class="mono">03.</span> Education</h2>
-            <div class="tl">
-                <div class="card tl-item fade">
-                    <div class="tl-logo"><i class='bx bxs-graduation'></i></div>
-                    <div class="tl-body">
-                        <div class="tl-head"><h3>B.Sc in Computer Science &amp; Engineering <span class="pill">Completed</span></h3><span class="date">2025</span></div>
-                        <div class="org">University of Asia Pacific (UAP)</div>
-                        <ul><li>CGPA: 3.80 / 4.00</li></ul>
-                    </div>
-                </div>
-                <div class="card tl-item fade">
-                    <div class="tl-logo"><i class='bx bx-book'></i></div>
-                    <div class="tl-body">
-                        <div class="tl-head"><h3>Higher Secondary Certificate — Science</h3><span class="date">2020</span></div>
-                        <div class="org">Rangpur Government College</div>
-                        <ul><li>GPA: 5.00 / 5.00</li></ul>
-                    </div>
-                </div>
-                <div class="card tl-item fade">
-                    <div class="tl-logo"><i class='bx bx-book-alt'></i></div>
-                    <div class="tl-body">
-                        <div class="tl-head"><h3>Secondary School Certificate — Science</h3><span class="date">2018</span></div>
-                        <div class="org">Rangpur Zilla School</div>
-                        <ul><li>GPA: 5.00 / 5.00</li></ul>
+	<!-- Start PreLoader 
+    ============================================= -->
+	<div class="se-pre-con"></div>
+	<!-- Start PreLoader-->
+	
+	<!-- Start header data-bs-toggle="dropdown"
+    ============================================= -->
+    <header class="header">
+		<div class="main-navigation">
+			<nav id="navbar_top" class="navbar navbar-expand-lg">
+				<div class="container">
+					<a class="navbar-brand" href="index.html">
+						<span class="logo-display brand-text">Shanjid Amin</span>
+						<span class="logo-scrolled brand-text">Shanjid Amin</span>
+					</a>
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main_nav" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"><i class="ti-menu-alt"></i></span>
+					</button>
+					<a href="#contact" class="pf-top-cta smooth-menu" aria-label="Contact"><i class="fas fa-envelope"></i><span>Contact</span></a>
+					<div class="collapse navbar-collapse justify-content-center" id="main_nav">
+						<ul id="top-menu" class="navbar-nav v-card-menu">
+								<li class="nav-item"><a class="nav-link smooth-menu" href="#home">Home</a></li>
+								<li class="nav-item"><a class="nav-link smooth-menu" href="#about">About</a></li>
+								<li class="nav-item"><a class="nav-link smooth-menu" href="#services">Services</a></li>
+								<li class="nav-item"><a class="nav-link smooth-menu" href="#service">Stack</a></li>
+								<li class="nav-item"><a class="nav-link smooth-menu" href="#experience">Experience</a></li>
+								<li class="nav-item"><a class="nav-link smooth-menu" href="#work">Work</a></li>
+								<li class="nav-item"><a class="nav-link smooth-menu" href="#blog">Case Studies</a></li>
+								<li class="nav-item"><a class="nav-link smooth-menu" href="#contact">Contact</a></li>
+							</ul>
+					</div> <!-- navbar-collapse.// -->
+					<div class="side-menu">
+						<div class="menu-tab">
+							<div id="one"></div>
+							<div id="two"></div>
+							<div id="three"></div>
+						</div>
+						<div class="menu-hide">
+							<div class="side-about">
+								<img src="assets/img/02_koyta_img/about-me.jpg" alt="Shekh Md. Shanjid Amin">
+								<h5 class="about-sub-title mt-30">
+									About Me
+								</h5>
+								<p class=" mb-0">
+									Software Engineer &amp; B.Sc. in CSE graduate (University of Asia Pacific) with hands-on industry experience building full-stack web systems, enterprise HR platforms, e-commerce applications, and AI-powered business tools.
+								</p>
+							</div>
+							<div class="side-social-content mt-30">
+								<div class="side-address mb-30">
+									<div class="side-addr-box">
+										<div class="side-addr-icon">
+											<i class="fas fa-phone"></i>
+										</div>
+										<div class="side-addr-desc">
+											<span>+880 1743-780943</span>
+										</div>
+									</div>
+									<div class="side-addr-box">
+										<div class="side-addr-icon">
+											<i class="fas fa-envelope"></i>
+										</div>
+										<div class="contact-addr-desc">
+											<span><a href="mailto:shanjidamin6256@gmail.com">shanjidamin6256@gmail.com</a></span> 
+										</div>
+									</div>
+									<div class="side-addr-box">
+										<div class="side-addr-icon">
+											<i class="fas fa-map-marker-alt"></i>
+										</div>
+										<div class="side-addr-desc">
+											<span>Mohammadi Housing Ltd., Mohammadpur, Dhaka-1207</span> 
+										</div>
+									</div>
+								</div>
+								<ul class="side-social">
+									<li><a href="https://www.linkedin.com/" target="_blank" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+									<li><a href="https://github.com/" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a></li>
+									<li><a href="https://judge.beecrowd.com/" target="_blank" rel="noopener" title="Beecrowd"><i class="fas fa-code"></i></a></li>
+								</ul>
+							</div>
+						</div>
+					</div><!-- Side Menu -->
+				</div> <!-- container -->
+			</nav>
+		</div>
+    </header>
+    <!-- End header -->
+    
+	<main class="main">
+        
+		<!-- Start Slider
+		============================================= -->
+		<div id="home" class="hero-section">
+			<div class="hero-single-2" style="background-image: url(assets/img/02_koyta_img/02.header.jpg)">
+                <div class="container">
+                    <div class="row g-5">
+						<div class="col-xl-8">
+							<div class="hero-content-2 wow fadeInLeft" data-wow-duration="4s" data-wow-delay=".2s">
+								<div class="hero-desc">
+									<h5 class="hero-sub-title">
+										Shekh Md. Shanjid Amin
+									</h5>
+									<h2 class="hero-title">
+										<span class="hero-lead">I’m a </span>
+										<span class="typed-strings">
+											  <span class="type_color">Software Engineer</span>
+											  <span class="type_color">Full-Stack Dev</span>
+											  <span class="type_color">AI Builder</span>
+										</span>
+										<span class="typed"></span>										
+									</h2>
+									<div class="header-description">
+										<p>
+											Software Engineer &amp; CSE graduate building full-stack web systems, enterprise HR platforms, e-commerce apps, and AI-powered business tools.
+										</p>									
+									</div>
+									<div class="hero-btn">
+										<a href="#work" class="tm-btn-1 demo2 smooth-menu">
+											Go To Portfolio <i class="fas fa-chevron-right"></i>
+										</a>
+									</div>
+								</div>
+                            </div>
+						</div>
+						<div class="col-xl-4">
+							<div class="hero-2-img wow fadeInRight" data-wow-duration="4s" data-wow-delay=".2s">
+								<img src="assets/img/02_koyta_img/header-right.png" alt="thumb">
+							</div>
+						</div>
                     </div>
                 </div>
             </div>
-        </section>
+		</div>
+		<!-- End Slider -->
+		
+		<!-- Start About
+		============================================= -->
+		<span id="about" class="pf-anchor" aria-hidden="true"></span>
+		<section class="pf-section pf-about">
+			<div class="container">
+				<div class="pf-head reveal">
+					<span class="pf-eyebrow">About Me</span>
+					<h2>Hi there, I’m Shekh Md. Shanjid Amin</h2>
+					<p>Software Engineer &amp; Founder based in Dhaka, Bangladesh. Results-driven B.Sc. in Computer Science &amp; Engineering graduate from the University of Asia Pacific (2022–2025).</p>
+				</div>
 
-        <!-- ========== CONTACT CTA ========== -->
-        <section id="contact" class="cta">
-            <h2 class="center-title fade">Have a Project Idea?<br><span class="hl">Let's Talk</span></h2>
-            <form class="cta-form fade" id="ctaForm">
-                <span class="cta-ico"><i class='bx bx-envelope'></i></span>
-                <input type="email" name="email" placeholder="Enter your email address" required aria-label="Your email address">
-                <button type="submit">Contact Me</button>
-            </form>
-            <div class="cta-checks fade">
-                <span><i class='bx bx-check'></i> 5+ live projects</span>
-                <span><i class='bx bx-check'></i> Software Engineer at Tenels</span>
-                <span><i class='bx bx-check'></i> Replies within 24 hours</span>
-            </div>
-        </section>
-    </main>
+				<div class="pf-about-grid">
+					<aside class="pf-profile reveal">
+						<div class="pf-profile-pic"><img src="assets/img/02_koyta_img/about-me.jpg" alt="Shekh Md. Shanjid Amin" loading="lazy"></div>
+						<div class="pf-profile-meta">
+							<strong>Shekh Md. Shanjid Amin</strong>
+							<span>Software Engineer · Tenels</span>
+						</div>
+						<ul class="pf-facts">
+							<li><i class="fas fa-map-marker-alt"></i> Dhaka, Bangladesh</li>
+							<li><i class="fas fa-graduation-cap"></i> B.Sc. CSE · University of Asia Pacific</li>
+							<li><i class="fas fa-envelope"></i> <a href="mailto:shanjidamin6256@gmail.com">shanjidamin6256@gmail.com</a></li>
+						</ul>
+						<div class="pf-actions">
+							<a href="assets/cv/CV-Shekh-Md-Shanjid-Amin.pdf" download="CV - Shekh Md. Shanjid Amin.pdf" class="pf-btn pf-btn-primary">Download CV <i class="fas fa-arrow-down"></i></a>
+							<a href="javascript:void(0)" onclick="window.print()" class="pf-btn pf-btn-ghost"><i class="fas fa-print"></i> Print CV</a>
+						</div>
+					</aside>
 
-    <div class="ribbon" aria-hidden="true">
-        <div class="ribbon-track">
-            <span>Web Development</span><span>E-Commerce</span><span>HR Systems</span><span>AI Tools</span><span>Dashboards</span><span>Landing Pages</span><span>Responsive Design</span>
-            <span>Web Development</span><span>E-Commerce</span><span>HR Systems</span><span>AI Tools</span><span>Dashboards</span><span>Landing Pages</span><span>Responsive Design</span>
-        </div>
-    </div>
+					<div class="pf-about-main">
+						<article class="pf-now reveal">
+							<header>
+								<span class="pf-tag pf-tag-live"><i></i> Current</span>
+								<h3>Software Engineer at Tenels</h3>
+								<small>Jul 2026 – Present</small>
+							</header>
+							<p>Building client web applications and in-house enterprise systems.</p>
+							<ul class="pf-systems">
+								<li>
+									<a href="https://hrm.tenels.com/" target="_blank" rel="noopener">
+										<b>Tenels HRM</b>
+										<span>Enterprise HR &amp; payroll platform</span>
+										<i class="fas fa-external-link-alt"></i>
+									</a>
+								</li>
+								<li>
+									<a href="https://ai.tenels.com/" target="_blank" rel="noopener">
+										<b>Tenels AI</b>
+										<span>Bilingual voice business assistant</span>
+										<i class="fas fa-external-link-alt"></i>
+									</a>
+								</li>
+								<li>
+									<a href="#work" class="smooth-menu">
+										<b>Client web applications</b>
+										<span>Responsive UIs &amp; role-based access control</span>
+										<i class="fas fa-arrow-down"></i>
+									</a>
+								</li>
+							</ul>
+						</article>
 
-    <footer class="site-footer">
-        <div class="foot-panel">
-            <div class="foot-top">
-                <h2>Let's Connect</h2>
-                <a href="mailto:shanjidamin6256@gmail.com" class="btn-pill">Hire Me <i class='bx bx-up-arrow-alt'></i></a>
-            </div>
-            <div class="foot-grid">
-                <div>
-                    <a href="#hero" class="nav-logo" style="padding:0"><span>S</span> Siam</a>
-                    <p class="foot-bio">Software Engineer at Tenels in Dhaka, Bangladesh. I build e-commerce stores, business systems and AI-powered web apps.</p>
-                    <div class="foot-social">
-                        <a href="https://github.com/Shanjid188" target="_blank" rel="noopener" aria-label="GitHub"><i class='bx bxl-github'></i></a>
-                        <a href="https://www.linkedin.com/in/shanjid-amin-siam-1908ba260/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
-                        <a href="https://www.facebook.com/siam.shanjid" target="_blank" rel="noopener" aria-label="Facebook"><i class='bx bxl-facebook'></i></a>
-                        <a href="https://www.youtube.com/@shanjidaminsiam7249" target="_blank" rel="noopener" aria-label="YouTube"><i class='bx bxl-youtube'></i></a>
-                    </div>
-                </div>
-                <div>
-                    <h4>Navigation</h4>
-                    <a href="#services">Services</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="Shanjid's Resume (1).pdf" download>Resume</a>
-                </div>
-                <div>
-                    <h4>Contact</h4>
-                    <a href="tel:+8801743780943">+880 1743780943</a>
-                    <a href="mailto:shanjidamin6256@gmail.com">shanjidamin6256@gmail.com</a>
-                    <span>Mohammadpur, Dhaka</span>
-                </div>
-            </div>
-            <div class="foot-bottom">
-                <span>&copy; <span id="year"></span> <b class="hl">Shanjid Amin Siam</b>. All rights reserved.</span>
-                <span>Built with HTML, CSS &amp; JavaScript</span>
-            </div>
-        </div>
-    </footer>
+						<article class="pf-prev reveal">
+							<header>
+								<span class="pf-tag">Previously</span>
+								<h3>Eutropia IT Solutions</h3>
+								<small>2025 – 2026</small>
+							</header>
+							<ul class="pf-chips">
+								<li>Backend services</li>
+								<li>RESTful APIs</li>
+								<li>Optimized relational databases</li>
+								<li>Full-stack e-commerce</li>
+								<li>PWA</li>
+								<li>Power BI analytics</li>
+							</ul>
+						</article>
 
-    <script>
-        // Fade-in on scroll
-        const io = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-        }, { threshold: 0.12 });
-        document.querySelectorAll('.fade').forEach(el => io.observe(el));
+						<div class="pf-metrics reveal">
+							<div><b class="timer" data-count="+" data-to="9" data-speed="1800">9</b><span>Live enterprise projects</span></div>
+							<div><b class="timer" data-count="+" data-to="30" data-speed="1800">30</b><span>Technologies &amp; tools</span></div>
+							<div><b class="timer" data-count="+" data-to="5" data-speed="1800">5</b><span>Industry &amp; lead roles</span></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- End About -->
 
-        // Active nav link
-        const navLinks = document.querySelectorAll('#nav .nav-side a');
-        const sections = [...navLinks].map(a => document.querySelector(a.getAttribute('href')));
-        window.addEventListener('scroll', () => {
-            let current = sections[0];
-            sections.forEach(s => { if (window.scrollY >= s.offsetTop - 160) current = s; });
-            navLinks.forEach(a => {
-                const on = a.getAttribute('href') === '#' + current.id;
-                a.classList.toggle('active', on);
-            });
-        }, { passive: true });
 
-        // Mobile menu
-        const nav = document.getElementById('nav'), menuBtn = document.getElementById('menuBtn');
-        menuBtn.addEventListener('click', () => {
-            nav.classList.toggle('open');
-            menuBtn.innerHTML = nav.classList.contains('open') ? "<i class='bx bx-x'></i>" : "<i class='bx bx-menu'></i>";
-        });
-        navLinks.forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.innerHTML = "<i class='bx bx-menu'></i>"; }));
+		<!-- Start Services
+		============================================= -->
+		<span id="services" class="pf-anchor" aria-hidden="true"></span>
+		<section class="pf-section pf-services" aria-labelledby="pf-services-title">
+			<div class="container">
+				<div class="pf-head reveal">
+					<span class="pf-eyebrow">Services</span>
+					<h2 id="pf-services-title">End-to-end software development</h2>
+					<p>From idea to production, I build reliable software for businesses, startups, and individuals.</p>
+				</div>
+				<div class="pf-svc-grid">
+					<article class="pf-svc reveal">
+						<div class="pf-svc-fig"><svg viewBox="0 0 240 140" role="img" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><rect x="30" y="22" width="180" height="100" rx="10" fill="#fff" stroke="#e8e8ef"/><circle cx="42" cy="34" r="2.5" fill="#ff508e"/><circle cx="51" cy="34" r="2.5" fill="#ffc2d6"/><circle cx="60" cy="34" r="2.5" fill="#e8e8ef"/><rect x="42" y="46" width="60" height="14" rx="4" fill="#111135"/><rect x="42" y="68" width="60" height="14" rx="4" fill="#f7f7fb" stroke="#e8e8ef"/><rect x="42" y="90" width="60" height="14" rx="4" fill="#f7f7fb" stroke="#e8e8ef"/><path d="M102 53h22v22h22M124 75v22h22" fill="none" stroke="#ff508e" stroke-width="2" stroke-linecap="round"/><rect x="146" y="42" width="50" height="20" rx="5" fill="#ff508e"/><rect x="146" y="65" width="50" height="20" rx="5" fill="#fff" stroke="#111135"/><rect x="146" y="88" width="50" height="20" rx="5" fill="#111135"/><path d="M158 52h26" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg><span class="pf-svc-no">01</span><span class="pf-svc-ic"><i class="fas fa-code"></i></span></div>
+						<div class="pf-svc-body">
+						<h3>Custom Software Development</h3>
+						<p>Tailored software solutions designed around specific business requirements and workflows.</p>
+						</div>
+					</article>
+					<article class="pf-svc reveal">
+						<div class="pf-svc-fig"><svg viewBox="0 0 240 140" role="img" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><rect x="22" y="20" width="196" height="104" rx="10" fill="#fff" stroke="#e8e8ef"/><rect x="22" y="20" width="196" height="20" rx="10" fill="#f7f7fb"/><circle cx="34" cy="30" r="2.5" fill="#ff508e"/><circle cx="43" cy="30" r="2.5" fill="#ffc2d6"/><circle cx="52" cy="30" r="2.5" fill="#e8e8ef"/><rect x="78" y="25" width="110" height="10" rx="5" fill="#fff" stroke="#e8e8ef"/><rect x="34" y="50" width="100" height="10" rx="3" fill="#111135"/><rect x="34" y="66" width="72" height="6" rx="3" fill="#e8e8ef"/><rect x="34" y="78" width="84" height="6" rx="3" fill="#e8e8ef"/><rect x="34" y="94" width="44" height="16" rx="8" fill="#ff508e"/><rect x="148" y="50" width="58" height="60" rx="8" fill="#f7f7fb" stroke="#e8e8ef"/><path d="M156 98l14-18 10 12 8-8 12 14z" fill="#ff508e" opacity=".85"/><circle cx="166" cy="64" r="5" fill="#111135"/></svg><span class="pf-svc-no">02</span><span class="pf-svc-ic"><i class="fas fa-laptop-code"></i></span></div>
+						<div class="pf-svc-body">
+						<h3>Web Application Development</h3>
+						<p>Modern, scalable, responsive, and high-performance web applications.</p>
+						</div>
+					</article>
+					<article class="pf-svc reveal">
+						<div class="pf-svc-fig"><svg viewBox="0 0 240 140" role="img" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><g transform="rotate(-8 80 67)"><rect x="52" y="12" width="56" height="110" rx="12" fill="#111135"/><rect x="56" y="18" width="48" height="98" rx="9" fill="#fff"/><rect x="72" y="20" width="16" height="4" rx="2" fill="#111135"/><rect x="58" y="26" width="36" height="18" rx="5" fill="#ff508e"/><rect x="58" y="50" width="36" height="6" rx="3" fill="#e8e8ef"/><rect x="58" y="62" width="26" height="6" rx="3" fill="#e8e8ef"/><rect x="58" y="76" width="36" height="22" rx="5" fill="#f7f7fb" stroke="#e8e8ef"/></g><g transform="rotate(8 160 71)"><rect x="132" y="16" width="56" height="110" rx="12" fill="#111135"/><rect x="136" y="22" width="48" height="98" rx="9" fill="#fff"/><rect x="152" y="24" width="16" height="4" rx="2" fill="#111135"/><rect x="138" y="26" width="36" height="36" rx="6" fill="#f7f7fb" stroke="#e8e8ef"/><circle cx="156" cy="44" r="9" fill="#ff508e"/><rect x="138" y="68" width="36" height="6" rx="3" fill="#111135"/><rect x="138" y="80" width="28" height="6" rx="3" fill="#e8e8ef"/><rect x="138" y="92" width="36" height="10" rx="5" fill="#111135"/></g></svg><span class="pf-svc-no">03</span><span class="pf-svc-ic"><i class="fas fa-mobile-alt"></i></span></div>
+						<div class="pf-svc-body">
+						<h3>Mobile Application Development</h3>
+						<p>User-friendly Android and iOS mobile applications.</p>
+						</div>
+					</article>
+					<article class="pf-svc reveal">
+						<div class="pf-svc-fig"><svg viewBox="0 0 240 140" role="img" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><path d="M78 62a18 18 0 0 1 4-35 26 26 0 0 1 50-4 20 20 0 0 1 28 18 16 16 0 0 1-4 31z" transform="translate(4 0)" fill="#f7f7fb" stroke="#111135" stroke-width="2"/><path d="M110 52v-14m-6 6l6-6 6 6" stroke="#ff508e" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(10 0)"/><rect x="30" y="84" width="52" height="40" rx="8" fill="#fff" stroke="#e8e8ef"/><rect x="30" y="84" width="52" height="10" rx="8" fill="#ff508e"/><rect x="38" y="102" width="36" height="5" rx="2" fill="#e8e8ef"/><rect x="38" y="111" width="24" height="5" rx="2" fill="#e8e8ef"/><rect x="98" y="84" width="52" height="40" rx="8" fill="#fff" stroke="#e8e8ef"/><rect x="98" y="84" width="52" height="10" rx="8" fill="#111135"/><rect x="106" y="102" width="36" height="5" rx="2" fill="#e8e8ef"/><rect x="106" y="111" width="24" height="5" rx="2" fill="#e8e8ef"/><rect x="166" y="84" width="52" height="40" rx="8" fill="#fff" stroke="#e8e8ef"/><rect x="166" y="84" width="52" height="10" rx="8" fill="#ff508e"/><rect x="174" y="102" width="36" height="5" rx="2" fill="#e8e8ef"/><rect x="174" y="111" width="24" height="5" rx="2" fill="#e8e8ef"/><path d="M56 84V70M124 84V70M192 84V70" stroke="#e8e8ef" stroke-width="2" stroke-dasharray="3 3"/></svg><span class="pf-svc-no">04</span><span class="pf-svc-ic"><i class="fas fa-cloud"></i></span></div>
+						<div class="pf-svc-body">
+						<h3>SaaS Product Development</h3>
+						<p>Building scalable, subscription-based software products and multi-tenant platforms.</p>
+						</div>
+					</article>
+					<article class="pf-svc reveal">
+						<div class="pf-svc-fig"><svg viewBox="0 0 240 140" role="img" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><rect x="20" y="18" width="200" height="106" rx="10" fill="#fff" stroke="#e8e8ef"/><rect x="20" y="18" width="44" height="106" rx="10" fill="#111135"/><rect x="54" y="18" width="10" height="106" rx="0" fill="#111135"/><rect x="28" y="30" width="28" height="10" rx="3" fill="#ff508e"/><rect x="28" y="50" width="28" height="10" rx="3" fill="#3a3a66"/><rect x="28" y="70" width="28" height="10" rx="3" fill="#3a3a66"/><rect x="28" y="90" width="28" height="10" rx="3" fill="#3a3a66"/><rect x="76" y="30" width="40" height="24" rx="6" fill="#f7f7fb" stroke="#e8e8ef"/><rect x="82" y="36" width="18" height="4" rx="2" fill="#e8e8ef"/><rect x="82" y="44" width="26" height="6" rx="2" fill="#111135"/><rect x="122" y="30" width="40" height="24" rx="6" fill="#f7f7fb" stroke="#e8e8ef"/><rect x="128" y="36" width="18" height="4" rx="2" fill="#e8e8ef"/><rect x="128" y="44" width="26" height="6" rx="2" fill="#111135"/><rect x="168" y="30" width="40" height="24" rx="6" fill="#f7f7fb" stroke="#e8e8ef"/><rect x="174" y="36" width="18" height="4" rx="2" fill="#e8e8ef"/><rect x="174" y="44" width="26" height="6" rx="2" fill="#111135"/><rect x="214" y="30" width="40" height="24" rx="6" fill="#f7f7fb" stroke="#e8e8ef"/><rect x="220" y="36" width="18" height="4" rx="2" fill="#e8e8ef"/><rect x="220" y="44" width="26" height="6" rx="2" fill="#111135"/><rect x="76" y="92" width="9" height="14" rx="2" fill="#111135"/><rect x="90" y="84" width="9" height="22" rx="2" fill="#111135"/><rect x="104" y="88" width="9" height="18" rx="2" fill="#111135"/><rect x="118" y="76" width="9" height="30" rx="2" fill="#111135"/><rect x="132" y="66" width="9" height="40" rx="2" fill="#ff508e"/><rect x="152" y="66" width="56" height="8" rx="3" fill="#e8e8ef"/><rect x="152" y="82" width="56" height="8" rx="3" fill="#f7f7fb"/><rect x="152" y="98" width="56" height="8" rx="3" fill="#e8e8ef"/></svg><span class="pf-svc-no">05</span><span class="pf-svc-ic"><i class="fas fa-project-diagram"></i></span></div>
+						<div class="pf-svc-body">
+						<h3>Business Automation &amp; Management Systems</h3>
+						<p>Custom ERP, HRM, POS, Inventory, and other business management solutions.</p>
+						</div>
+					</article>
+					<article class="pf-svc reveal">
+						<div class="pf-svc-fig"><svg viewBox="0 0 240 140" role="img" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><g stroke="#111135" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4" fill="none"><path d="M120 70L48 36M120 70L192 36M120 70L48 106M120 70L192 106"/></g><rect x="28" y="23" width="40" height="26" rx="8" fill="#fff" stroke="#e8e8ef"/><rect x="36" y="33" width="24" height="5" rx="2" fill="#ff508e"/><rect x="172" y="23" width="40" height="26" rx="8" fill="#fff" stroke="#e8e8ef"/><rect x="180" y="33" width="24" height="5" rx="2" fill="#ff508e"/><rect x="28" y="93" width="40" height="26" rx="8" fill="#fff" stroke="#e8e8ef"/><rect x="36" y="103" width="24" height="5" rx="2" fill="#ff508e"/><rect x="172" y="93" width="40" height="26" rx="8" fill="#fff" stroke="#e8e8ef"/><rect x="180" y="103" width="24" height="5" rx="2" fill="#ff508e"/><circle cx="120" cy="70" r="26" fill="#111135"/><text x="120" y="77" text-anchor="middle" font-family="monospace" font-size="20" font-weight="700" fill="#fff">{ }</text><circle cx="120" cy="70" r="33" fill="none" stroke="#ff508e" stroke-width="2" opacity=".6"/></svg><span class="pf-svc-no">06</span><span class="pf-svc-ic"><i class="fas fa-plug"></i></span></div>
+						<div class="pf-svc-body">
+						<h3>API Development &amp; Integration</h3>
+						<p>Secure REST APIs, third-party integrations, and backend system architecture.</p>
+						</div>
+					</article>
+					<article class="pf-svc reveal">
+						<div class="pf-svc-fig"><svg viewBox="0 0 240 140" role="img" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><rect x="26" y="20" width="120" height="100" rx="10" fill="#fff" stroke="#e8e8ef"/><rect x="36" y="32" width="100" height="14" rx="4" fill="#f7f7fb" stroke="#e8e8ef"/><rect x="36" y="54" width="46" height="30" rx="6" fill="#f7f7fb" stroke="#e8e8ef"/><rect x="90" y="54" width="46" height="30" rx="6" fill="#ff508e"/><rect x="36" y="92" width="100" height="10" rx="3" fill="#e8e8ef"/><rect x="36" y="106" width="60" height="6" rx="3" fill="#e8e8ef"/><path d="M160 30l44 18-18 8-8 18z" fill="#111135"/><circle cx="190" cy="100" r="18" fill="#f7f7fb" stroke="#111135" stroke-width="2"/><circle cx="190" cy="100" r="8" fill="#ff508e"/><path d="M160 100h-0" /><rect x="156" y="78" width="20" height="4" rx="2" fill="#e8e8ef"/></svg><span class="pf-svc-no">07</span><span class="pf-svc-ic"><i class="fas fa-pencil-ruler"></i></span></div>
+						<div class="pf-svc-body">
+						<h3>UI/UX &amp; Frontend Development</h3>
+						<p>Modern, intuitive, responsive interfaces with excellent user experiences.</p>
+						</div>
+					</article>
+					<div class="pf-svc pf-svc-cta reveal">
+						<h3>Have a project in mind?</h3>
+						<p>Tell me what you need and let's shape it into a working product.</p>
+						<a href="#contact" class="pf-btn pf-btn-light smooth-menu">Let&rsquo;s Discuss Your Project <i class="fas fa-arrow-right"></i></a>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- End Services -->
 
-        // Typing effect
-        const roles = ['Software Engineer', 'Web Developer', 'Problem Solver', 'AI Enthusiast'];
-        const typed = document.getElementById('typed');
-        let r = 0, c = roles[0].length, deleting = true;
-        (function tick() {
-            const word = roles[r];
-            typed.textContent = word.slice(0, c);
-            let delay = deleting ? 45 : 90;
-            if (deleting && --c < 0) { deleting = false; r = (r + 1) % roles.length; c = 0; delay = 300; }
-            else if (!deleting && ++c > roles[r].length) { deleting = true; delay = 1600; }
-            setTimeout(tick, delay);
-        })();
+		<!-- Start Technical Competencies
+		============================================= -->
+		<span id="service" class="pf-anchor" aria-hidden="true"></span>
+		<section class="pf-section pf-alt pf-tech-sec">
+			<div class="container">
+				<div class="pf-head reveal">
+					<span class="pf-eyebrow">Technical Competencies</span>
+					<h2>What I Build &amp; Specialize In</h2>
+					<p>The languages, frameworks and platforms I use to ship production systems.</p>
+				</div>
 
-        // Projects carousel
-        const track = document.getElementById('track');
-        const step = () => track.querySelector('.slide').offsetWidth + 24;
-        document.querySelector('.car-btn.prev').addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-        document.querySelector('.car-btn.next').addEventListener('click', () => {
-            const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-            atEnd ? track.scrollTo({ left: 0, behavior: 'smooth' }) : track.scrollBy({ left: step(), behavior: 'smooth' });
-        });
+				<div class="pf-tech-list">
+					<div class="pf-tech-row reveal">
+						<div class="pf-tech-info">
+							<h3>Full-Stack Web</h3>
+							<p>Building scalable web platforms with Python, JavaScript, TypeScript, Angular, Vue.js, Tailwind &amp; Bootstrap.</p>
+						</div>
+						<ul class="pf-logos">
+							<li><img src="assets/img/tech/react.svg" alt="" width="40" height="40" loading="lazy"><span>React</span></li>
+							<li><img src="assets/img/tech/nextjs.svg" alt="" width="40" height="40" loading="lazy"><span>Next.js</span></li>
+							<li><img src="assets/img/tech/angular.svg" alt="" width="40" height="40" loading="lazy"><span>Angular</span></li>
+							<li><img src="assets/img/tech/vue.svg" alt="" width="40" height="40" loading="lazy"><span>Vue.js</span></li>
+							<li><img src="assets/img/tech/typescript.svg" alt="" width="40" height="40" loading="lazy"><span>TypeScript</span></li>
+							<li><img src="assets/img/tech/javascript.svg" alt="" width="40" height="40" loading="lazy"><span>JavaScript</span></li>
+							<li><img src="assets/img/tech/python.svg" alt="" width="40" height="40" loading="lazy"><span>Python</span></li>
+							<li><img src="assets/img/tech/redux.svg" alt="" width="40" height="40" loading="lazy"><span>Redux</span></li>
+							<li><img src="assets/img/tech/tailwind.svg" alt="" width="40" height="40" loading="lazy"><span>Tailwind</span></li>
+							<li><img src="assets/img/tech/bootstrap.svg" alt="" width="40" height="40" loading="lazy"><span>Bootstrap</span></li>
+						</ul>
+					</div>
 
-        // Contact form -> opens the visitor's email app
-        document.getElementById('ctaForm').addEventListener('submit', e => {
-            e.preventDefault();
-            const from = e.target.email.value;
-            window.location.href = 'mailto:shanjidamin6256@gmail.com?subject=' + encodeURIComponent('Project inquiry from portfolio') +
-                '&body=' + encodeURIComponent('Hi Shanjid,\n\nI would like to discuss a project.\n\nMy email: ' + from);
-        });
+					<div class="pf-tech-row reveal">
+						<div class="pf-tech-info">
+							<h3>Backend &amp; APIs</h3>
+							<p>Architecting RESTful APIs and backend services using Django, Express.js, Spring Boot, Flask, and GraphQL.</p>
+						</div>
+						<ul class="pf-logos">
+							<li><img src="assets/img/tech/django.svg" alt="" width="40" height="40" loading="lazy"><span>Django</span></li>
+							<li><img src="assets/img/tech/fastapi.svg" alt="" width="40" height="40" loading="lazy"><span>FastAPI</span></li>
+							<li><img src="assets/img/tech/flask.svg" alt="" width="40" height="40" loading="lazy"><span>Flask</span></li>
+							<li><img src="assets/img/tech/nodejs.svg" alt="" width="40" height="40" loading="lazy"><span>Node.js</span></li>
+							<li><img src="assets/img/tech/express.svg" alt="" width="40" height="40" loading="lazy"><span>Express</span></li>
+							<li><img src="assets/img/tech/spring.svg" alt="" width="40" height="40" loading="lazy"><span>Spring Boot</span></li>
+							<li><img src="assets/img/tech/laravel.svg" alt="" width="40" height="40" loading="lazy"><span>Laravel</span></li>
+							<li><img src="assets/img/tech/graphql.svg" alt="" width="40" height="40" loading="lazy"><span>GraphQL</span></li>
+						</ul>
+					</div>
 
-        document.getElementById('year').textContent = new Date().getFullYear();
-    </script>
+					<div class="pf-tech-row reveal">
+						<div class="pf-tech-info">
+							<h3>Database &amp; Cloud</h3>
+							<p>Writing optimized SQL queries and managing MongoDB, Redis, Firebase, Supabase, Docker, Linux, and Vercel.</p>
+						</div>
+						<ul class="pf-logos">
+							<li><img src="assets/img/tech/postgresql.svg" alt="" width="40" height="40" loading="lazy"><span>PostgreSQL</span></li>
+							<li><img src="assets/img/tech/mysql.svg" alt="" width="40" height="40" loading="lazy"><span>MySQL</span></li>
+							<li><img src="assets/img/tech/mongodb.svg" alt="" width="40" height="40" loading="lazy"><span>MongoDB</span></li>
+							<li><img src="assets/img/tech/redis.svg" alt="" width="40" height="40" loading="lazy"><span>Redis</span></li>
+							<li><img src="assets/img/tech/firebase.svg" alt="" width="40" height="40" loading="lazy"><span>Firebase</span></li>
+							<li><img src="assets/img/tech/supabase.svg" alt="" width="40" height="40" loading="lazy"><span>Supabase</span></li>
+							<li><img src="assets/img/tech/aws.svg" alt="" width="40" height="40" loading="lazy"><span>AWS</span></li>
+							<li><img src="assets/img/tech/docker.svg" alt="" width="40" height="40" loading="lazy"><span>Docker</span></li>
+							<li><img src="assets/img/tech/linux.svg" alt="" width="40" height="40" loading="lazy"><span>Linux</span></li>
+							<li><img src="assets/img/tech/vercel.svg" alt="" width="40" height="40" loading="lazy"><span>Vercel</span></li>
+						</ul>
+					</div>
+
+					<div class="pf-tech-row reveal">
+						<div class="pf-tech-info">
+							<h3>E-Commerce &amp; CMS</h3>
+							<p>Delivering bilingual multi-category stores with WooCommerce, order tracking, and bKash/Nagad payments.</p>
+						</div>
+						<ul class="pf-logos">
+							<li><img src="assets/img/tech/wordpress.svg" alt="" width="40" height="40" loading="lazy"><span>WordPress</span></li>
+							<li><img src="assets/img/tech/woocommerce.svg" alt="" width="40" height="40" loading="lazy"><span>WooCommerce</span></li>
+							<li><img src="assets/img/tech/shopify.svg" alt="" width="40" height="40" loading="lazy"><span>Shopify</span></li>
+						</ul>
+						<ul class="pf-pills"><li>bKash</li><li>Nagad</li></ul>
+					</div>
+
+					<div class="pf-tech-row reveal">
+						<div class="pf-tech-info">
+							<h3>BI &amp; Analytics</h3>
+							<p>Creating interactive KPI dashboards, automated data cleaning pipelines, and SEO-optimized platforms.</p>
+						</div>
+						<ul class="pf-logos">
+							<li><img src="assets/img/tech/powerbi.svg" alt="" width="40" height="40" loading="lazy"><span>Power BI</span></li>
+							<li><img src="assets/img/tech/tableau.svg" alt="" width="40" height="40" loading="lazy"><span>Tableau</span></li>
+						</ul>
+						<ul class="pf-pills"><li>SEO</li></ul>
+					</div>
+
+					<div class="pf-tech-row reveal">
+						<div class="pf-tech-info">
+							<h3>AI &amp; Voice Systems</h3>
+							<p>Engineering bilingual (English &amp; Bangla) voice-first AI assistants and automated operational workflows.</p>
+						</div>
+						<ul class="pf-pills pf-pills-lg"><li>Voice AI</li><li>Bilingual EN · BN</li><li>Workflow automation</li></ul>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- End Technical Competencies -->
+
+		<!-- Start Experience & Skills
+		============================================= -->
+		<span id="experience" class="pf-anchor" aria-hidden="true"></span>
+		<section class="pf-section pf-exp">
+			<div class="container">
+				<div class="pf-head reveal">
+					<span class="pf-eyebrow">Experience &amp; Skills</span>
+					<h2>Engineering, Systems &amp; Analytics</h2>
+					<p>Software Engineer at Tenels (Jul 2026–Present) and formerly at Eutropia IT Solutions (2025–2026). B.Sc. in CSE, University of Asia Pacific.</p>
+				</div>
+
+				<div class="pf-exp-grid">
+					<div class="pf-col reveal">
+						<h3 class="pf-col-title"><span>A</span> Experience</h3>
+						<ol class="pf-roles">
+							<li>
+								<div class="pf-role-date">Jul 2026 – Present</div>
+								<div>
+									<h4>Software Engineer</h4>
+									<span class="pf-role-org">Tenels</span>
+									<p>Client web apps, Tenels HRM and Tenels AI; RBAC workflows and responsive UIs.</p>
+								</div>
+							</li>
+							<li>
+								<div class="pf-role-date">Jul 2025 – Jun 2026</div>
+								<div>
+									<h4>Software Engineer</h4>
+									<span class="pf-role-org">Eutropia IT Solutions · Hybrid</span>
+									<p>Backend services, RESTful APIs and optimized SQL for client web platforms. Started as Software Engineering Intern.</p>
+								</div>
+							</li>
+							<li>
+								<div class="pf-role-date">2022 – 2025</div>
+								<div>
+									<h4>President, UAP CSE Math Club</h4>
+									<span class="pf-role-org">University of Asia Pacific</span>
+									<p>Organized coding competitions and algorithm workshops. Also Academic Team Member &amp; Question Setter for NNO.</p>
+								</div>
+							</li>
+						</ol>
+					</div>
+
+					<div class="pf-col reveal">
+						<h3 class="pf-col-title"><span>B</span> Skills</h3>
+						<div class="pf-skills">
+							<div class="pf-skill">
+								<div class="pf-skill-top"><b>Full-Stack Engineering</b><em>95%</em></div>
+								<div class="pf-meter"><i style="--w:95%"></i></div>
+								<small>React, Next.js, Django, Node.js</small>
+							</div>
+							<div class="pf-skill">
+								<div class="pf-skill-top"><b>Database &amp; APIs</b><em>90%</em></div>
+								<div class="pf-meter"><i style="--w:90%"></i></div>
+								<small>PostgreSQL, MySQL, REST, GraphQL</small>
+							</div>
+							<div class="pf-skill">
+								<div class="pf-skill-top"><b>AI Integration &amp; Analytics</b><em>88%</em></div>
+								<div class="pf-meter"><i style="--w:88%"></i></div>
+								<small>Voice AI, Power BI, Docker</small>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- End Experience & Skills -->
+
+		<!-- Start Websites & Platforms
+		============================================= -->
+		<span id="work" class="pf-anchor" aria-hidden="true"></span>
+		<section class="pf-section pf-alt pf-work">
+			<div class="container">
+				<div class="pf-head reveal">
+					<span class="pf-eyebrow">What We Build</span>
+					<h2>Websites, Platforms &amp; Stores We Have Built</h2>
+					<p>Live products shipped for clients and in-house teams. Select a project to visit it.</p>
+				</div>
+
+				<div class="pf-filters reveal" role="tablist" aria-label="Filter projects">
+					<button class="active" data-filter="all" type="button">All</button>
+					<button data-filter="platform" type="button">Web Platform</button>
+					<button data-filter="ecommerce" type="button">E-Commerce</button>
+					<button data-filter="ai" type="button">AI Systems</button>
+					<button data-filter="other" type="button">Other</button>
+				</div>
+
+				<div class="pf-projects" id="pf-projects">
+					<a class="pf-project reveal" data-cat="platform" href="https://tuitionland.averqonit.com/" target="_blank" rel="noopener">
+						<div class="pf-shot"><i class="pf-dots"></i><img src="assets/img/02_koyta_img/portfolio/tuitionland.jpg" alt="TuitionLand homepage" loading="lazy"></div>
+						<div class="pf-project-body">
+							<span class="pf-num">01</span>
+							<div><h3>TuitionLand</h3><p>Education · Web Platform</p></div>
+							<i class="fas fa-external-link-alt"></i>
+						</div>
+					</a>
+					<a class="pf-project reveal" data-cat="ecommerce" href="https://zareaa.averqonit.com/" target="_blank" rel="noopener">
+						<div class="pf-shot"><i class="pf-dots"></i><img src="assets/img/02_koyta_img/portfolio/cortx-soho.jpg" alt="ZareAa (CORTx SOHO) homepage" loading="lazy"></div>
+						<div class="pf-project-body">
+							<span class="pf-num">02</span>
+							<div><h3>ZareAa (CORTx SOHO)</h3><p>Retail · E-Commerce</p></div>
+							<i class="fas fa-external-link-alt"></i>
+						</div>
+					</a>
+					<a class="pf-project reveal" data-cat="platform" href="https://properties.averqonit.com/" target="_blank" rel="noopener">
+						<div class="pf-shot"><i class="pf-dots"></i><img src="assets/img/02_koyta_img/portfolio/averqon-properties.jpg" alt="Averqon Properties homepage" loading="lazy"></div>
+						<div class="pf-project-body">
+							<span class="pf-num">03</span>
+							<div><h3>Averqon Properties</h3><p>Real-Estate · Web Platform</p></div>
+							<i class="fas fa-external-link-alt"></i>
+						</div>
+					</a>
+					<a class="pf-project reveal" data-cat="ecommerce" href="https://www.aksmartbd.com/" target="_blank" rel="noopener">
+						<div class="pf-shot"><i class="pf-dots"></i><img src="assets/img/02_koyta_img/portfolio/aks-mart.jpg" alt="AKS Mart homepage" loading="lazy"></div>
+						<div class="pf-project-body">
+							<span class="pf-num">04</span>
+							<div><h3>AKS Mart</h3><p>Multi-Category E-Commerce</p></div>
+							<i class="fas fa-external-link-alt"></i>
+						</div>
+					</a>
+					<a class="pf-project reveal" data-cat="platform" href="https://www.etctuition.com/" target="_blank" rel="noopener">
+						<div class="pf-shot"><i class="pf-dots"></i><img src="assets/img/02_koyta_img/portfolio/etc-tuition.jpg" alt="ETC Tuition homepage" loading="lazy"></div>
+						<div class="pf-project-body">
+							<span class="pf-num">05</span>
+							<div><h3>ETC Tuition</h3><p>Education · Web Platform</p></div>
+							<i class="fas fa-external-link-alt"></i>
+						</div>
+					</a>
+					<a class="pf-project reveal" data-cat="other" href="https://barakah.averqonit.com/" target="_blank" rel="noopener">
+						<div class="pf-shot"><i class="pf-dots"></i><img src="assets/img/02_koyta_img/portfolio/barakah.jpg" alt="Barakah homepage" loading="lazy"></div>
+						<div class="pf-project-body">
+							<span class="pf-num">06</span>
+							<div><h3>Barakah</h3><p>Barakah Curry · Landing Page</p></div>
+							<i class="fas fa-external-link-alt"></i>
+						</div>
+					</a>
+					<a class="pf-project reveal" data-cat="platform" href="https://hrm.tenels.com/" target="_blank" rel="noopener">
+						<div class="pf-shot"><i class="pf-dots"></i><img src="assets/img/02_koyta_img/portfolio/tenels-hrm.jpg" alt="Tenels HRM" loading="lazy"></div>
+						<div class="pf-project-body">
+							<span class="pf-num">07</span>
+							<div><h3>Tenels HRM</h3><p>Enterprise HR &amp; Payroll</p></div>
+							<i class="fas fa-external-link-alt"></i>
+						</div>
+					</a>
+					<a class="pf-project reveal" data-cat="ai" href="https://ai.tenels.com/" target="_blank" rel="noopener">
+						<div class="pf-shot"><i class="pf-dots"></i><img src="assets/img/02_koyta_img/portfolio/tenels-ai.jpg" alt="Tenels AI" loading="lazy"></div>
+						<div class="pf-project-body">
+							<span class="pf-num">08</span>
+							<div><h3>Tenels AI</h3><p>Bilingual Voice AI</p></div>
+							<i class="fas fa-external-link-alt"></i>
+						</div>
+					</a>
+					<a class="pf-project reveal" data-cat="ecommerce" href="https://falaqfood.com/" target="_blank" rel="noopener">
+						<div class="pf-shot"><i class="pf-dots"></i><img src="assets/img/02_koyta_img/portfolio/falaq-food.jpg" alt="Falaq Food" loading="lazy"></div>
+						<div class="pf-project-body">
+							<span class="pf-num">09</span>
+							<div><h3>Falaq Food</h3><p>Organic Food E-Commerce</p></div>
+							<i class="fas fa-external-link-alt"></i>
+						</div>
+					</a>
+				</div>
+
+				<div class="pf-more reveal">
+					<a href="https://www.averqonit.com/projects" target="_blank" rel="noopener" class="pf-btn pf-btn-primary">View All Projects <i class="fas fa-chevron-right"></i></a>
+				</div>
+			</div>
+		</section>
+		<!-- End Websites & Platforms -->
+
+		<!-- Start Career & Academic Journey
+		============================================= -->
+		<span id="journey" class="pf-anchor" aria-hidden="true"></span>
+		<section class="pf-section pf-journey">
+			<div class="container">
+				<div class="pf-head reveal">
+					<span class="pf-eyebrow">Experience &amp; Leadership</span>
+					<h2>Career &amp; Academic Highlights</h2>
+					<p>The path so far, from university to enterprise engineering.</p>
+				</div>
+
+				<ol class="pf-timeline" id="pf-timeline">
+					<li class="pf-step reveal">
+						<div class="pf-step-no"><span>01</span></div>
+						<div class="pf-step-card">
+							<time>2022 – 2025</time>
+							<h3>B.Sc. in Computer Science &amp; Engineering</h3>
+							<span class="pf-step-org">University of Asia Pacific &amp; NNO</span>
+							<p>Served as President of the UAP CSE Math Club organizing coding competitions and algorithm workshops, and Academic Team Member &amp; Question Setter for NNO.</p>
+							<ul class="pf-chips"><li>Math Club President</li><li>Question Setter · NNO</li></ul>
+						</div>
+					</li>
+					<li class="pf-step reveal">
+						<div class="pf-step-no"><span>02</span></div>
+						<div class="pf-step-card">
+							<time>Jul 2025 – Jun 2026</time>
+							<h3>Software Engineer</h3>
+							<span class="pf-step-org">Eutropia IT Solutions · Hybrid</span>
+							<p>Transitioned from Software Engineering Intern to full-time engineer, building backend services, RESTful APIs, and optimized SQL queries for scalable client web platforms.</p>
+							<ul class="pf-chips"><li>Intern → Full-time</li><li>REST APIs</li><li>SQL optimization</li></ul>
+						</div>
+					</li>
+					<li class="pf-step reveal">
+						<div class="pf-step-no"><span>03</span></div>
+						<div class="pf-step-card pf-step-now">
+							<time>Jul 2026 – Present</time>
+							<h3>Software Engineer</h3>
+							<span class="pf-step-org">Tenels · <a href="https://tenels.com" target="_blank" rel="noopener">tenels.com</a></span>
+							<p>Developing client web applications and in-house enterprise systems including the Tenels HRM platform and Tenels AI business assistant, architecting role-based access control workflows and responsive UIs.</p>
+							<ul class="pf-chips"><li>Tenels HRM</li><li>Tenels AI</li><li>RBAC</li></ul>
+						</div>
+					</li>
+				</ol>
+			</div>
+		</section>
+		<!-- End Career & Academic Journey -->
+
+		<!-- Start Core Stack & Capabilities
+		============================================= -->
+		<span id="capabilities" class="pf-anchor" aria-hidden="true"></span>
+		<section class="pf-section pf-alt pf-capsec">
+			<div class="container">
+				<div class="pf-head reveal">
+					<span class="pf-eyebrow">Technical Matrix</span>
+					<h2>Core Stack &amp; Capabilities</h2>
+					<p>What I can design, build and deliver end to end.</p>
+				</div>
+
+				<div class="pf-cap-list">
+					<div class="pf-cap reveal">
+						<div class="pf-cap-label">
+							<span>01</span>
+							<h3>Frontend</h3>
+							<div class="pf-cap-logos">
+								<img src="assets/img/tech/react.svg" alt="React" width="26" height="26" loading="lazy">
+								<img src="assets/img/tech/nextjs.svg" alt="Next.js" width="26" height="26" loading="lazy">
+								<img src="assets/img/tech/typescript.svg" alt="TypeScript" width="26" height="26" loading="lazy">
+								<img src="assets/img/tech/tailwind.svg" alt="Tailwind CSS" width="26" height="26" loading="lazy">
+							</div>
+						</div>
+						<ul class="pf-cap-items">
+							<li>React &amp; Next.js</li>
+							<li>Angular &amp; Vue.js</li>
+							<li>TypeScript &amp; Redux</li>
+							<li>Tailwind &amp; Bootstrap</li>
+							<li>Installable PWA &amp; SEO</li>
+						</ul>
+						<a href="#work" class="pf-link smooth-menu">View projects <i class="fas fa-arrow-right"></i></a>
+					</div>
+
+					<div class="pf-cap reveal">
+						<div class="pf-cap-label">
+							<span>02</span>
+							<h3>Full-Stack</h3>
+							<div class="pf-cap-logos">
+								<img src="assets/img/tech/django.svg" alt="Django" width="26" height="26" loading="lazy">
+								<img src="assets/img/tech/nodejs.svg" alt="Node.js" width="26" height="26" loading="lazy">
+								<img src="assets/img/tech/postgresql.svg" alt="PostgreSQL" width="26" height="26" loading="lazy">
+								<img src="assets/img/tech/docker.svg" alt="Docker" width="26" height="26" loading="lazy">
+							</div>
+						</div>
+						<ul class="pf-cap-items">
+							<li>Django, FastAPI &amp; Flask</li>
+							<li>Node.js, Express &amp; Laravel</li>
+							<li>Spring Boot, REST &amp; GraphQL</li>
+							<li>PostgreSQL, MySQL &amp; Redis</li>
+							<li>AWS, Docker &amp; Linux</li>
+						</ul>
+						<a href="#contact" class="pf-link smooth-menu">Hire me <i class="fas fa-arrow-right"></i></a>
+					</div>
+
+					<div class="pf-cap reveal">
+						<div class="pf-cap-label">
+							<span>03</span>
+							<h3>AI &amp; BI</h3>
+							<div class="pf-cap-logos">
+								<img src="assets/img/tech/powerbi.svg" alt="Power BI" width="26" height="26" loading="lazy">
+								<img src="assets/img/tech/tableau.svg" alt="Tableau" width="26" height="26" loading="lazy">
+								<img src="assets/img/tech/wordpress.svg" alt="WordPress" width="26" height="26" loading="lazy">
+								<img src="assets/img/tech/shopify.svg" alt="Shopify" width="26" height="26" loading="lazy">
+							</div>
+						</div>
+						<ul class="pf-cap-items">
+							<li>Bilingual Voice AI Systems</li>
+							<li>AI Workflow Automation</li>
+							<li>Power BI &amp; Tableau KPIs</li>
+							<li>Enterprise HRM &amp; RBAC</li>
+							<li>WordPress, Shopify &amp; bKash</li>
+						</ul>
+						<a href="#contact" class="pf-link smooth-menu">Get in touch <i class="fas fa-arrow-right"></i></a>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- End Core Stack & Capabilities -->
+
+		<!-- Start Live Platforms & Case Studies
+		============================================= -->
+		<span id="blog" class="pf-anchor" aria-hidden="true"></span>
+		<section class="pf-section pf-cases">
+			<div class="container">
+				<div class="pf-head reveal">
+					<span class="pf-eyebrow">Featured Systems</span>
+					<h2>Live Platforms &amp; Case Studies</h2>
+					<p>Four systems in production, shown with screenshots of the real interfaces.</p>
+				</div>
+
+				<article class="pf-case reveal">
+					<a class="pf-case-media" href="https://hrm.tenels.com/" target="_blank" rel="noopener" aria-label="Open Tenels HRM">
+						<div class="pf-shot"><i class="pf-dots"></i><img src="assets/img/02_koyta_img/portfolio/tenels-hrm.jpg" alt="Tenels HRM interface" loading="lazy"></div>
+					</a>
+					<div class="pf-case-body">
+						<span class="pf-case-meta">2026 · Enterprise HR Platform</span>
+						<h3>Tenels HRM</h3>
+						<p>Attendance, leave workflows, multi-tier approvals, and payroll with RBAC for CEO, HR, Team Lead, and Employees.</p>
+						<dl>
+							<dt>My contribution</dt>
+							<dd>Architecting role-based access control workflows and responsive UIs as Software Engineer at Tenels.</dd>
+						</dl>
+						<ul class="pf-chips"><li>Attendance</li><li>Leave workflows</li><li>Multi-tier approvals</li><li>Payroll</li><li>RBAC</li></ul>
+						<a href="https://hrm.tenels.com/" target="_blank" rel="noopener" class="pf-link">Visit hrm.tenels.com <i class="fas fa-external-link-alt"></i></a>
+					</div>
+				</article>
+
+				<article class="pf-case pf-case-rev reveal">
+					<a class="pf-case-media" href="https://ai.tenels.com/" target="_blank" rel="noopener" aria-label="Open Tenels AI">
+						<div class="pf-shot"><i class="pf-dots"></i><img src="assets/img/02_koyta_img/portfolio/tenels-ai.jpg" alt="Tenels AI interface" loading="lazy"></div>
+					</a>
+					<div class="pf-case-body">
+						<span class="pf-case-meta">2026 · Bilingual Voice Assistant</span>
+						<h3>Tenels AI</h3>
+						<p>Voice-first AI assistant supporting spoken and text English &amp; Bangla to analyze operations and growth plans.</p>
+						<dl>
+							<dt>My contribution</dt>
+							<dd>Engineering bilingual (English &amp; Bangla) voice-first AI assistants and automated operational workflows.</dd>
+						</dl>
+						<ul class="pf-chips"><li>Voice-first</li><li>English &amp; Bangla</li><li>Spoken &amp; text</li></ul>
+						<a href="https://ai.tenels.com/" target="_blank" rel="noopener" class="pf-link">Visit ai.tenels.com <i class="fas fa-external-link-alt"></i></a>
+					</div>
+				</article>
+
+				<article class="pf-case reveal">
+					<div class="pf-case-media pf-case-duo">
+						<a href="https://www.aksmartbd.com/" target="_blank" rel="noopener" aria-label="Open AKS Mart"><div class="pf-shot"><i class="pf-dots"></i><img src="assets/img/02_koyta_img/portfolio/aks-mart.jpg" alt="AKS Mart storefront" loading="lazy"></div></a>
+						<a href="https://falaqfood.com/" target="_blank" rel="noopener" aria-label="Open Falaq Food"><div class="pf-shot"><i class="pf-dots"></i><img src="assets/img/02_koyta_img/portfolio/falaq-food.jpg" alt="Falaq Food storefront" loading="lazy"></div></a>
+					</div>
+					<div class="pf-case-body">
+						<span class="pf-case-meta">2025 · E-Commerce</span>
+						<h3>AKS Mart &amp; Falaq Food</h3>
+						<p>Bilingual online stores with search, wishlist, cart, order tracking, and bKash, Nagad &amp; COD checkout.</p>
+						<dl>
+							<dt>My contribution</dt>
+							<dd>Delivering bilingual multi-category stores with WooCommerce, order tracking, and bKash/Nagad payments.</dd>
+						</dl>
+						<ul class="pf-chips"><li>Search</li><li>Wishlist</li><li>Cart</li><li>Order tracking</li><li>bKash · Nagad · COD</li></ul>
+						<div class="pf-links">
+							<a href="https://www.aksmartbd.com/" target="_blank" rel="noopener" class="pf-link">aksmartbd.com <i class="fas fa-external-link-alt"></i></a>
+							<a href="https://falaqfood.com/" target="_blank" rel="noopener" class="pf-link">falaqfood.com <i class="fas fa-external-link-alt"></i></a>
+						</div>
+					</div>
+				</article>
+
+				<article class="pf-case pf-case-rev reveal">
+					<a class="pf-case-media" href="https://www.etctuition.com/" target="_blank" rel="noopener" aria-label="Open ETC Tuition">
+						<div class="pf-shot"><i class="pf-dots"></i><img src="assets/img/02_koyta_img/portfolio/etc-tuition.jpg" alt="ETC Tuition interface" loading="lazy"></div>
+					</a>
+					<div class="pf-case-body">
+						<span class="pf-case-meta">2025 · PWA &amp; Analytics</span>
+						<h3>ETC Tuition PWA &amp; Power BI Sales</h3>
+						<p>Installable nationwide tutor-matching Progressive Web App and automated executive Power BI KPI dashboards.</p>
+						<dl>
+							<dt>My contribution</dt>
+							<dd>Creating interactive KPI dashboards, automated data cleaning pipelines, and SEO-optimized platforms.</dd>
+						</dl>
+						<ul class="pf-chips"><li>Installable PWA</li><li>Tutor matching</li><li>Power BI KPIs</li></ul>
+						<a href="https://www.etctuition.com/" target="_blank" rel="noopener" class="pf-link">Visit etctuition.com <i class="fas fa-external-link-alt"></i></a>
+					</div>
+				</article>
+			</div>
+		</section>
+		<!-- End Live Platforms & Case Studies -->
+
+		<!-- Start Contact
+		============================================= -->
+		<span id="contact" class="pf-anchor" aria-hidden="true"></span>
+		<section class="pf-section pf-alt pf-contact">
+			<div class="container">
+				<div class="pf-head reveal">
+					<span class="pf-eyebrow">Contact</span>
+					<h2>Let’s build something together</h2>
+					<p>Have a project, a role or a question? Send a message and I’ll get back to you.</p>
+				</div>
+
+				<div class="pf-contact-grid">
+					<div class="pf-contact-info reveal">
+						<div class="pf-brand-line">
+							<span class="pf-mono">S</span>
+							<div><b>Shanjid Amin</b><small>Software Engineer &amp; Founder</small></div>
+						</div>
+						<ul>
+							<li>
+								<i class="fas fa-envelope"></i>
+								<div><small>Email</small><a href="mailto:shanjidamin6256@gmail.com">shanjidamin6256@gmail.com</a></div>
+							</li>
+							<li>
+								<i class="fas fa-phone"></i>
+								<div><small>Phone</small><a href="tel:+8801743780943">+880 1743-780943</a></div>
+							</li>
+							<li>
+								<i class="fas fa-map-marker-alt"></i>
+								<div><small>Address</small><span>House 70, Road 03, Mohammadi Housing Ltd., Mohammadpur, Dhaka-1207</span></div>
+							</li>
+						</ul>
+						<div class="pf-social">
+							<a href="https://www.linkedin.com/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+							<a href="https://github.com/" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
+							<a href="https://judge.beecrowd.com/" target="_blank" rel="noopener" title="Beecrowd" aria-label="Beecrowd"><i class="fas fa-code"></i></a>
+							<a href="mailto:shanjidamin6256@gmail.com" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
+						</div>
+					</div>
+
+					<form class="pf-form reveal" id="pf-form" novalidate>
+						<div class="pf-form-head">
+							<h3>Send Message</h3>
+							<a class="pf-call" href="tel:+8801743780943"><i class="fas fa-phone"></i> Prefer a call? <b>+880 1743-780943</b></a>
+						</div>
+						<div class="pf-field">
+							<input type="text" id="pf-name" name="name" placeholder=" " autocomplete="name" required>
+							<label for="pf-name">Full name *</label>
+						</div>
+						<div class="pf-field">
+							<input type="email" id="pf-email" name="email" placeholder=" " autocomplete="email" required>
+							<label for="pf-email">Email address *</label>
+						</div>
+						<div class="pf-field pf-full">
+							<input type="text" id="pf-subject" name="subject" placeholder=" ">
+							<label for="pf-subject">Subject</label>
+						</div>
+						<div class="pf-field pf-full">
+							<textarea id="pf-message" name="message" rows="5" placeholder=" " required></textarea>
+							<label for="pf-message">Message *</label>
+						</div>
+						<button type="submit" class="pf-btn pf-btn-primary pf-submit">Send Message <i class="fas fa-paper-plane"></i></button>
+						<p class="pf-form-note" role="status" aria-live="polite"></p>
+					</form>
+				</div>
+			</div>
+		</section>
+		<!-- End Contact -->
+
+		
+	</main>	
+		
+	<div class="clearfix"></div>
+	
+	<!-- Start Footer
+	============================================= -->
+	<footer class="pf-footer">
+		<div class="pf-watermark" aria-hidden="true">SHANJID AMIN</div>
+		<div class="container pf-footer-inner">
+			<div class="pf-footer-top">
+				<div class="pf-footer-brand">
+					<a href="#bdy" class="pf-footer-logo smooth-menu">Shanjid Amin</a>
+					<p>Software Engineer &amp; Founder building full-stack web systems, enterprise HR platforms, e-commerce apps, and AI-powered business tools.</p>
+					<a class="pf-footer-mail" href="mailto:shanjidamin6256@gmail.com">shanjidamin6256@gmail.com <i class="fas fa-arrow-right"></i></a>
+				</div>
+				<nav class="pf-footer-nav" aria-label="Footer">
+					<h6>Navigate</h6>
+					<ul>
+						<li><a href="#about" class="smooth-menu">About</a></li>
+						<li><a href="#service" class="smooth-menu">Tech Stack</a></li>
+						<li><a href="#experience" class="smooth-menu">Experience</a></li>
+						<li><a href="#work" class="smooth-menu">Projects</a></li>
+						<li><a href="#journey" class="smooth-menu">Journey</a></li>
+						<li><a href="#contact" class="smooth-menu">Contact</a></li>
+					</ul>
+				</nav>
+				<div class="pf-footer-connect">
+					<h6>Connect</h6>
+					<div class="pf-footer-social">
+						<a href="https://www.linkedin.com/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+						<a href="https://github.com/" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
+						<a href="https://judge.beecrowd.com/" target="_blank" rel="noopener" title="Beecrowd" aria-label="Beecrowd"><i class="fas fa-code"></i></a>
+						<a href="mailto:shanjidamin6256@gmail.com" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
+					</div>
+					<a class="pf-footer-phone" href="tel:+8801743780943">+880 1743-780943</a>
+				</div>
+			</div>
+			<div class="pf-footer-bottom">
+				<p>&copy; 2026 Shekh Md. Shanjid Amin. All rights reserved.</p>
+				<p>Dhaka, Bangladesh</p>
+			</div>
+		</div>
+	</footer>	
+	<!-- End Footer-->	
+	
+	<!-- Start Mobile Dock
+	============================================= -->
+	<nav class="pf-dock" id="pf-dock" aria-label="Quick navigation">
+		<span class="pf-dock-pill" aria-hidden="true"></span>
+		<a href="#home" data-target="home" class="smooth-menu active"><i class="fas fa-home"></i><span>Home</span></a>
+		<a href="#about" data-target="about" class="smooth-menu"><i class="fas fa-user"></i><span>About</span></a>
+		<a href="#service" data-target="service" class="smooth-menu"><i class="fas fa-th-large"></i><span>Stack</span></a>
+		<a href="#work" data-target="work" class="smooth-menu"><i class="fas fa-briefcase"></i><span>Work</span></a>
+		<a href="#contact" data-target="contact" class="smooth-menu"><i class="fas fa-envelope"></i><span>Contact</span></a>
+	</nav>
+	<!-- End Mobile Dock -->
+
+	<!-- Start Scroll top
+	============================================= -->
+	<a href="#bdy" id="scrtop" class="smooth-menu"><i class="ti-arrow-up"></i></a>
+	<!-- End Scroll top-->
+	
+  	<!-- jQuery Frameworks
+    ============================================= -->
+	<script src="assets/js/jquery-1.12.4.min.js"></script>
+	<script src="assets/js/popper.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/jquery.easing.min.js"></script>
+    <script src="assets/js/bootstrap-menu.js"></script>
+    <script src="assets/js/jquery.magnific-popup.min.js"></script>
+    <script src="assets/js/modernizr.custom.13711.js"></script>
+    <script src="assets/js/wow.min.js"></script>
+    <script src="assets/js/isotope.pkgd.min.js"></script>
+    <script src="assets/js/jquery.mixitup.min.js"></script>
+    <script src="assets/js/imagesloaded.pkgd.min.js"></script>
+	<script src="assets/js/jquery.appear.js"></script>
+	<script src="assets/js/count-to.js"></script>
+	<script src="assets/js/owl.carousel.min.js"></script>
+	<script src="assets/js/progress-bar.min.js"></script>
+	<script src="assets/js/typed.js"></script>
+	<script src="assets/js/YTPlayer.min.js"></script>
+	<script src="assets/js/active-class.js"></script>
+    <script src="assets/js/main.js"></script>
+	<script src="assets/js/portfolio.js"></script>	
 </body>
+
 </html>
